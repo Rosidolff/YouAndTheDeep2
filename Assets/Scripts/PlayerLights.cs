@@ -5,8 +5,11 @@ using UnityEngine.InputSystem;
 /// <summary>
 /// The lights of the submarine: the head light, which points towards the mouse, and the fill light that keeps
 /// the hull readable. They turn on and off together with the right button and spend battery while on.
+/// The head light object is placed by hand in the prefab, inside the front lamp; this script only turns it.
+/// It shines out of the lamp through a window of about 100 degrees: the beam can turn
+/// up and down inside that window, and when it reaches the edge the hull cuts it with a hard border.
 /// The small round position lights have an unlit material, so they always show flat in the dark.
-/// When they go off, or the battery runs out, the whole scene slowly sinks into darkness: the level
+/// When the lights go off, or the battery runs out, the whole scene slowly sinks into darkness: the level
 /// keeps its own lighting settings, and this script only fades them out and back.
 /// </summary>
 public class PlayerLights : MonoBehaviour
@@ -16,8 +19,15 @@ public class PlayerLights : MonoBehaviour
 
     [Header("Head Light")]
     [SerializeField] private Light headLight;
-    [SerializeField] private Renderer beam;
+    [SerializeField] private MeshFilter lightBeam; // Soft visible beam drawn from the lamp
     [SerializeField] private float aimSpeed = 10f;
+    [SerializeField] private float depthAim = 0.1f; // A little towards the background, so the light also reaches the cave wall
+
+    [Header("Beam Settings")]
+    [SerializeField] private float lampWindow = 50f; // Up and down limit the visor lets the light out: 100 degrees in total
+    [SerializeField] private float beamHalfAngle = 25f; // Half the opening of the beam
+    [SerializeField] private float beamLength = 16f;
+    [SerializeField] private int beamSegments = 16;
 
     [Header("Submarine Lights")]
     [SerializeField] private Light[] positionLights; // Lights that turn off with the head light
@@ -26,15 +36,12 @@ public class PlayerLights : MonoBehaviour
     [SerializeField] private Color darkAmbient = new Color(0.008f, 0.012f, 0.016f);
     [SerializeField] private float fadeDuration = 1.5f;
 
-    [Header("Position Settings")]
-    [SerializeField] private float cameraOffset = 5f; // The light sits in front of the walls to light what the player sees
-    [SerializeField] private float forwardOffset = 0.8f;
-    [SerializeField] private float depthAim = 0.3f;
-
     PlayerBatteryManager playerBattery;
     PlayerMovement playerMovement;
-    Vector3 beamBasePosition;
-    Quaternion beamBaseRotation;
+    Renderer beamRenderer;
+    Mesh beamMesh;
+    Vector3[] beamVertices;
+    Vector2[] beamUVs;
     Color litAmbient;
     Color litFog;
     float sunIntensity;
@@ -59,10 +66,10 @@ public class PlayerLights : MonoBehaviour
     {
         playerBattery = GetComponent<PlayerBatteryManager>();
         playerMovement = GetComponent<PlayerMovement>();
+        beamRenderer = lightBeam.GetComponent<Renderer>();
+        CreateBeamMesh();
 
         baseIntensity = headLight.intensity;
-        beamBasePosition = beam.transform.localPosition;
-        beamBaseRotation = beam.transform.localRotation;
 
         // Remember how the level is lit, to bring it back when the lights turn on again
         litAmbient = RenderSettings.ambientLight;
@@ -115,16 +122,17 @@ public class PlayerLights : MonoBehaviour
             flicker = Mathf.PerlinNoise(Time.time * 12f, 0f) > 0.35f ? 1f : 0.2f;
         }
         headLight.intensity = baseIntensity * flicker;
+        beamRenderer.enabled = flicker > 0.5f; // The visible beam blinks with the light
     }
 
     /// <summary>
-    /// Switches on or off the head light, the beam and the submarine lights, and fades the ambient light of the scene.
+    /// Switches on or off the head light and the submarine lights, and fades the ambient light of the scene.
     /// </summary>
     private void SetLights(bool on)
     {
         shining = on;
         headLight.enabled = on;
-        beam.enabled = on;
+        beamRenderer.enabled = on;
         foreach (Light positionLight in positionLights) positionLight.enabled = on;
 
         // The ambient light, the fog and the light that comes from the surface fade together
@@ -146,20 +154,77 @@ public class PlayerLights : MonoBehaviour
     }
 
     /// <summary>
-    /// Turns the beam and the head light towards the mouse, within the arc in front of the submarine.
+    /// Turns the head light towards the mouse. The beam keeps inside the window of the visor: near the edge
+    /// the part that would go into the hull is cut, and the real light narrows to match the visible beam.
     /// </summary>
     private void ProcessAim()
     {
-        lightAngle = Mathf.Lerp(lightAngle, playerMovement.GetMouseAngle(), aimSpeed * Time.deltaTime);
+        float wantedAngle = Mathf.Clamp(playerMovement.GetMouseAngle(), -lampWindow, lampWindow);
+        lightAngle = Mathf.Lerp(lightAngle, wantedAngle, aimSpeed * Time.deltaTime);
 
-        // The pivot already flips the side, so in its local space the beam always turns upwards
-        Quaternion turn = Quaternion.Euler(0f, 0f, lightAngle);
-        beam.transform.localPosition = turn * beamBasePosition;
-        beam.transform.localRotation = turn * beamBaseRotation;
+        // Edges of the beam, cut by the visor
+        float low = Mathf.Max(lightAngle - beamHalfAngle, -lampWindow);
+        float high = Mathf.Min(lightAngle + beamHalfAngle, lampWindow);
+        float middle = (low + high) * 0.5f;
 
         float side = playerMovement.IsFacingRight ? 1f : -1f;
-        Vector3 forward = Quaternion.Euler(0f, 0f, lightAngle * side) * new Vector3(side, 0f, 0f);
-        headLight.transform.position = transform.position + forward * forwardOffset + Vector3.back * cameraOffset;
+        Vector3 lampPosition = headLight.transform.position; // Placed in the prefab, inside the front lamp
+        Vector3 forward = AimDirection(middle, side);
+
         headLight.transform.rotation = Quaternion.LookRotation((forward + Vector3.forward * depthAim).normalized, Vector3.up);
+        headLight.spotAngle = high - low;
+        headLight.innerSpotAngle = (high - low) * 0.8f;
+
+        UpdateBeamMesh(lampPosition - transform.position, low, high, side);
+    }
+
+    private Vector3 AimDirection(float angle, float side)
+    {
+        return Quaternion.Euler(0f, 0f, angle * side) * new Vector3(side, 0f, 0f);
+    }
+
+    /// <summary>
+    /// Creates the fan of triangles of the visible beam; its vertices are moved every frame.
+    /// </summary>
+    private void CreateBeamMesh()
+    {
+        beamMesh = new Mesh { name = "LightBeam" };
+        beamMesh.MarkDynamic();
+        beamVertices = new Vector3[(beamSegments + 1) * 2];
+        beamUVs = new Vector2[beamVertices.Length];
+        var triangles = new int[beamSegments * 6];
+        for (int i = 0; i < beamSegments; i++)
+        {
+            int v = i * 2;
+            triangles[i * 6] = v; triangles[i * 6 + 1] = v + 1; triangles[i * 6 + 2] = v + 3;
+            triangles[i * 6 + 3] = v; triangles[i * 6 + 4] = v + 3; triangles[i * 6 + 5] = v + 2;
+        }
+        beamMesh.vertices = beamVertices;
+        beamMesh.uv = beamUVs;
+        beamMesh.triangles = triangles;
+        lightBeam.sharedMesh = beamMesh;
+    }
+
+    /// <summary>
+    /// Shapes the beam as a fan from the lamp between the two edges. UV x marks where each ray sits inside
+    /// the full beam, so the shader softens the free edges and leaves hard the edges cut by the visor.
+    /// </summary>
+    private void UpdateBeamMesh(Vector3 lampLocal, float low, float high, float side)
+    {
+        float fullLow = lightAngle - beamHalfAngle;
+        for (int i = 0; i <= beamSegments; i++)
+        {
+            float angle = Mathf.Lerp(low, high, i / (float)beamSegments);
+            Vector3 direction = AimDirection(angle, side);
+            float across = (angle - fullLow) / (beamHalfAngle * 2f);
+
+            beamVertices[i * 2] = lampLocal + direction * 0.05f;
+            beamVertices[i * 2 + 1] = lampLocal + direction * beamLength;
+            beamUVs[i * 2] = new Vector2(across, 0f);
+            beamUVs[i * 2 + 1] = new Vector2(across, 1f);
+        }
+        beamMesh.vertices = beamVertices;
+        beamMesh.uv = beamUVs;
+        beamMesh.RecalculateBounds();
     }
 }

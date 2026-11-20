@@ -96,12 +96,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8efaa0f6c6165834eb2370782ae23bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  walksOnGround: 0
-  patrolDistance: 8
-  patrolSpeed: 1.2
-  chaseSpeed: 3
-  detectRadius: 16
-  loseRadius: 26
+  movementType: 2
+  patrolAxis: {x: 1, y: 0, z: 0}
+  patrolDistance: 7
+  patrolSpeed: 1.8
+  chaseSpeed: 0
+  groundCheckDistance: 6
+  detectRadius: 0
+  loseRadius: 0
   faceMovement: 1
   turnSpeed: 240
 --- !u!114 &7208436088359339870

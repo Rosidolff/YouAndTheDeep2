@@ -1,15 +1,20 @@
 using UnityEngine;
 
 /// <summary>
-/// Makes a sea creature patrol around its start position and chase the submarine when it sees it close.
-/// Walking creatures (crabs) stick to the floor; swimming creatures move freely. Both turn back at walls,
-/// which are found with raycasts against the "Floor" layer.
+/// Moves a sea creature in one of four ways, chosen in the Inspector:
+/// ChaseOnGround (crabs walk along the floor and chase the submarine when they see it),
+/// ChaseSwimming (seahorses swim after the submarine), Patrol (squids swim back and forth along one axis,
+/// without chasing) and Still (puffers and urchins stay in their place).
+/// Walls and the floor are found with raycasts against the "Floor" layer.
 /// </summary>
 public class EnemyMovement : MonoBehaviour
 {
+    public enum MovementType { ChaseOnGround, ChaseSwimming, Patrol, Still }
+
     [Header("Movement Settings")]
-    [SerializeField] private bool walksOnGround = true;
-    [SerializeField] private float patrolDistance = 6f;
+    [SerializeField] private MovementType movementType = MovementType.ChaseOnGround;
+    [SerializeField] private Vector3 patrolAxis = Vector3.right; // Right = left and right, Up = up and down
+    [SerializeField] private float patrolDistance = 5f; // How far it goes to each side of its start position
     [SerializeField] private float patrolSpeed = 1.2f;
     [SerializeField] private float chaseSpeed = 2.6f;
 
@@ -35,38 +40,36 @@ public class EnemyMovement : MonoBehaviour
     {
         player = FindAnyObjectByType<PlayerMovement>().transform;
         body = GetComponent<Collider>();
-        home = transform.position;
         floorMask = LayerMask.GetMask("Floor");
+        groundOffset = body.bounds.extents.y;
 
-        if (walksOnGround && Physics.Raycast(transform.position + Vector3.up, Vector3.down, out RaycastHit ground, 12f, floorMask, QueryTriggerInteraction.Ignore))
+        // Walking creatures drop onto the floor below them and stand on it
+        if (movementType == MovementType.ChaseOnGround && Physics.Raycast(transform.position + Vector3.up * 2f, Vector3.down, out RaycastHit ground, 40f, floorMask, QueryTriggerInteraction.Ignore))
         {
-            groundOffset = transform.position.y - ground.point.y;
+            transform.position = new Vector3(transform.position.x, ground.point.y + groundOffset, transform.position.z);
         }
-    }
-
-    /// <summary>
-    /// Called by the EnemySpawner when the creature is taken from the pool.
-    /// </summary>
-    public void SetHome(Vector3 position)
-    {
-        transform.position = position;
-        home = position;
-        chasing = false;
+        home = transform.position;
     }
 
     void Update()
     {
         if (player == null) return;
 
-        ProcessChaseState();
-
-        if (walksOnGround)
+        switch (movementType)
         {
-            MoveOnGround();
-        }
-        else
-        {
-            Swim();
+            case MovementType.ChaseOnGround:
+                ProcessChaseState();
+                MoveOnGround();
+                break;
+            case MovementType.ChaseSwimming:
+                ProcessChaseState();
+                Swim();
+                break;
+            case MovementType.Patrol:
+                Patrol();
+                break;
+            default:
+                break;
         }
     }
 
@@ -105,7 +108,7 @@ public class EnemyMovement : MonoBehaviour
         float step = (chasing ? chaseSpeed : patrolSpeed) * Time.deltaTime;
         Vector3 position = transform.position;
 
-        bool wallAhead = IsTouchingWall(new Vector3(position.x, position.y + 0.8f, 0f), Vector3.right * direction, step + 1.2f);
+        bool wallAhead = IsTouchingWall(new Vector3(position.x, position.y + 0.3f, 0f), Vector3.right * direction, step + 1.2f);
         Vector3 groundCheck = new Vector3(position.x + direction * (step + 1f), position.y + 2f, 0f);
 
         if (wallAhead || IsAtEdge(groundCheck, out RaycastHit ground))
@@ -120,26 +123,39 @@ public class EnemyMovement : MonoBehaviour
     }
 
     /// <summary>
-    /// Swims towards the patrol point or the submarine, turning back at walls.
+    /// Swims towards the submarine while chasing it, or back home when it has lost it, turning back at walls.
     /// </summary>
     private void Swim()
     {
-        Vector3 goal = chasing ? player.position : home + Vector3.right * (patrolDirection * patrolDistance * 0.5f);
+        Vector3 goal = chasing ? player.position : home;
         goal.z = home.z;
         Vector3 toGoal = goal - transform.position;
-
-        if (toGoal.magnitude < 0.3f)
-        {
-            TurnAround();
-            return;
-        }
+        if (toGoal.magnitude < 0.3f) return;
 
         Vector3 direction = toGoal.normalized;
         float step = (chasing ? chaseSpeed : patrolSpeed) * Time.deltaTime;
 
-        if (IsTouchingWall(new Vector3(transform.position.x, transform.position.y, 0f), direction, step + 1.6f))
+        if (IsTouchingWall(new Vector3(transform.position.x, transform.position.y, 0f), direction, step + 1.6f)) return;
+
+        transform.position += direction * step;
+        if (faceMovement && Mathf.Abs(direction.x) > 0.05f) TurnToward(direction.x);
+    }
+
+    /// <summary>
+    /// Swims back and forth along the patrol axis, between the two ends or until it meets a wall.
+    /// </summary>
+    private void Patrol()
+    {
+        Vector3 axis = patrolAxis.normalized;
+        Vector3 target = home + axis * (patrolDirection * patrolDistance);
+        Vector3 toTarget = target - transform.position;
+
+        float step = patrolSpeed * Time.deltaTime;
+        Vector3 direction = axis * patrolDirection;
+
+        if (toTarget.magnitude < 0.2f || IsTouchingWall(new Vector3(transform.position.x, transform.position.y, 0f), direction, step + 1.6f))
         {
-            TurnAround();
+            patrolDirection = -patrolDirection;
             return;
         }
 

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4361338475563569810}
   - component: {fileID: 3185822835883085100}
   - component: {fileID: 8799121225967611569}
+  - component: {fileID: 8638369242686720076}
   m_Layer: 8
   m_Name: EnemyPuffer
   m_TagString: Explosion
@@ -96,13 +97,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8efaa0f6c6165834eb2370782ae23bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  walksOnGround: 0
-  patrolDistance: 4
-  patrolSpeed: 1.2
-  chaseSpeed: 2.2
-  detectRadius: 11
-  loseRadius: 17
-  faceMovement: 1
+  movementType: 3
+  patrolAxis: {x: 0, y: 1, z: 0}
+  patrolDistance: 2.5
+  patrolSpeed: 0.8
+  chaseSpeed: 0
+  groundCheckDistance: 6
+  detectRadius: 0
+  loseRadius: 0
+  faceMovement: 0
   turnSpeed: 240
 --- !u!114 &8799121225967611569
 MonoBehaviour:
@@ -120,6 +123,23 @@ MonoBehaviour:
   explosionParticlesSystem: {fileID: 7890335764494960559, guid: 3b1cdd68906551940ada0b648181c337, type: 3}
   shakeStrength: 0.15
   shakeDuration: 0.2
+--- !u!114 &8638369242686720076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6207193662850771014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4de775a81d654ea45bf8aa533add4cc8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyInflate
+  inflatedScale: 1.9
+  inflateDuration: 0.6
+  holdTime: 1.2
+  restTime: 1.5
+  startDelay: 0
 --- !u!1001 &7485546324368161449
 PrefabInstance:
   m_ObjectHideFlags: 0

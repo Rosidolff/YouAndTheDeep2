@@ -22,8 +22,10 @@ public class ObstacleHealthManager : MonoBehaviour
 
         if (currentHealth > 0)
         {
-            transform.DOComplete();
-            transform.DOShakePosition(shakeDuration, shakeStrength);
+            // The model shakes, not the root, so it never fights the movement or the inflating of the creature
+            Transform model = transform.childCount > 0 ? transform.GetChild(0) : transform;
+            model.DOComplete();
+            model.DOShakePosition(shakeDuration, shakeStrength);
         }
         else
         {
