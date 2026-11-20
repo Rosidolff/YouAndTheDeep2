@@ -195,11 +195,10 @@ public class EnemyMovement : MonoBehaviour
 
     /// <summary>
     /// Turns around its own centre so it doesn't move sideways when it changes direction.
-    /// The creature models look to the right (+X) in their prefabs.
     /// </summary>
     private void TurnToward(float directionX)
     {
-        float wantedTurn = directionX > 0f ? 0f : 180f;
+        float wantedTurn = directionX > 0f ? 180f : 0f;
         float newTurn = Mathf.MoveTowards(appliedTurn, wantedTurn, turnSpeed * Time.deltaTime);
         Vector3 pivot = body != null ? body.bounds.center : transform.position;
         transform.RotateAround(pivot, Vector3.up, newTurn - appliedTurn);
