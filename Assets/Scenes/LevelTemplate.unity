@@ -4613,6 +4613,7 @@ GameObject:
   m_Component:
   - component: {fileID: 618646860}
   - component: {fileID: 618646861}
+  - component: {fileID: 618646862}
   m_Layer: 0
   m_Name: Global Volume
   m_TagString: Untagged
@@ -4652,6 +4653,22 @@ MonoBehaviour:
   blendDistance: 0
   weight: 1
   sharedProfile: {fileID: 11400000, guid: 6d174597a86540846844c50be903e663, type: 2}
+--- !u!114 &618646862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 618646859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c8ce3e1bf185fb42afcf995d23dd33c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LowLightVignette
+  normalIntensity: 0.38
+  warningIntensity: 0.6
+  pulseSpeed: 3
+  warningColor: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1 &651912534
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,17 +1,24 @@
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Health of the submarine. Each hit takes one point and gives a short time without damage;
-/// at zero health the CollisionManager destroys the submarine.
+/// Health of the submarine. Each hit takes one point; then the submarine blinks for a moment and can't
+/// be hurt while it blinks (like the player of the 2D platform project). At zero health the
+/// CollisionManager destroys the submarine.
 /// </summary>
 public class PlayerHealthManager : MonoBehaviour
 {
     [SerializeField] private int maxHealth = 3;
 
+    [Header("Blink Settings")]
+    [SerializeField] private int numberOfBlinks = 5;
+    [SerializeField] private float blinkDuration = 0.1f;
+
     private int currentHealth;
     private bool isInvulnerable;
 
     private CollisionManager collisionManager;
+    private Renderer[] modelRenderers;
 
     public int CurrentHealth { get => currentHealth; }
     public int MaxHealth { get => maxHealth; }
@@ -20,6 +27,7 @@ public class PlayerHealthManager : MonoBehaviour
     {
         currentHealth = maxHealth;
         collisionManager = GetComponent<CollisionManager>();
+        modelRenderers = transform.Find("Pivot/Visual").GetComponentsInChildren<Renderer>(true);
     }
 
     public void TakeDamage(int damage)
@@ -35,14 +43,31 @@ public class PlayerHealthManager : MonoBehaviour
         }
         else
         {
-            isInvulnerable = true;
-            Invoke(nameof(EndInvulnerability), 1f);
+            StartCoroutine(Blink());
         }
     }
 
-    private void EndInvulnerability()
+    /// <summary>
+    /// Hides and shows the submarine model a few times; it can't be hurt until it stops blinking.
+    /// </summary>
+    private IEnumerator Blink()
     {
+        isInvulnerable = true;
+
+        for (int i = 0; i < numberOfBlinks; i++)
+        {
+            SetModelVisible(false);
+            yield return new WaitForSeconds(blinkDuration);
+            SetModelVisible(true);
+            yield return new WaitForSeconds(blinkDuration);
+        }
+
         isInvulnerable = false;
+    }
+
+    private void SetModelVisible(bool visible)
+    {
+        foreach (Renderer modelRenderer in modelRenderers) modelRenderer.enabled = visible;
     }
 
     public void RecoverHealth(int amount)
