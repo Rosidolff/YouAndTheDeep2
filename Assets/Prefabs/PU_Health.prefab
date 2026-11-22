@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c8b15472361882840b1507d206e4dbc7, type: 3}
       propertyPath: m_Name
-      value: PowerUpHealth
+      value: PU_Health
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c8b15472361882840b1507d206e4dbc7, type: 3}
       propertyPath: m_TagString
@@ -85,6 +85,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpManager
   powerUpData: {fileID: 11400000, guid: b101736048e5ec5459de8c81c813ef19, type: 2}
+  pickupClip: {fileID: 8300000, guid: 72bca96b9d7ba0b4884f200505eef032, type: 3}
+  sfxGroup: {fileID: 295314901242662528, guid: 9a3b7e3d9d3a9c34d9c59fb6c72dcbb9, type: 2}
 --- !u!65 &4662519241661219983
 BoxCollider:
   m_ObjectHideFlags: 0

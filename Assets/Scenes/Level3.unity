@@ -9865,6 +9865,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 7101203233598045681, guid: 385d676526eaa3b43973e57f2f9b781e, type: 3}
+      propertyPath: currentLevel
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6336294181681493486, guid: 385d676526eaa3b43973e57f2f9b781e, type: 3}
       propertyPath: m_Name
       value: SYS_FinishLine

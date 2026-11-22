@@ -2617,6 +2617,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpManager
   powerUpData: {fileID: 11400000, guid: 13ccc2239a94dc34dbeaff4b12d3e394, type: 2}
   pickupClip: {fileID: 8300000, guid: e80a6bef8ad7225438a65d34d5c70734, type: 3}
+  sfxGroup: {fileID: 295314901242662528, guid: 9a3b7e3d9d3a9c34d9c59fb6c72dcbb9, type: 2}
 --- !u!114 &9084935905610028291
 MonoBehaviour:
   m_ObjectHideFlags: 0
