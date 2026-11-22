@@ -17,7 +17,7 @@ Final project of the 2.5D course, derived from the course projects **RocketBoost
 
 - Menu, level select (unlocks as you play), submarine colour select, settings and credits.
 - Three levels built with Unity Terrain and a perspective parallax background.
-- Moving obstacles (thorns, sea urchins, rotating rock bars) and breakable rocks.
+- Moving obstacles (a rising red rock, stretching mushrooms, sea urchins, rotating rock bars) and breakable rocks.
 - Power ups: health, torpedoes and battery (the fuel of the game).
 - Volume board with Master, Music and SFX, saved between games.
 - Pause menu.

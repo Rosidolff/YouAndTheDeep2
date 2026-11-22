@@ -51,6 +51,7 @@ public class PlayerLights : MonoBehaviour
     bool shining;
 
     public bool IsShining { get => shining; }
+    public float LightAngle { get => lightAngle; } // Degrees above (+) or below (-) the horizontal
 
     void OnEnable()
     {
@@ -156,6 +157,7 @@ public class PlayerLights : MonoBehaviour
     /// <summary>
     /// Turns the head light towards the mouse. The beam keeps inside the window of the visor: near the edge
     /// the part that would go into the hull is cut, and the real light narrows to match the visible beam.
+    /// When the submarine turns, the light swings with it and the visible beam shrinks and grows again.
     /// </summary>
     private void ProcessAim()
     {
@@ -169,13 +171,15 @@ public class PlayerLights : MonoBehaviour
 
         float side = playerMovement.IsFacingRight ? 1f : -1f;
         Vector3 lampPosition = headLight.transform.position; // Placed in the prefab, inside the front lamp
-        Vector3 forward = AimDirection(middle, side);
+        Vector3 forward = Quaternion.Euler(0f, playerMovement.CurrentYaw, 0f) * AimDirection(middle, 1f); // The light swings with the turn
 
         headLight.transform.rotation = Quaternion.LookRotation((forward + Vector3.forward * depthAim).normalized, Vector3.up);
         headLight.spotAngle = high - low;
         headLight.innerSpotAngle = (high - low) * 0.8f;
 
-        UpdateBeamMesh(lampPosition - transform.position, low, high, side);
+        // The visible beam shrinks to nothing halfway through a turn and grows again on the other side
+        float turnFade = Mathf.Abs(Mathf.Cos(playerMovement.CurrentYaw * Mathf.Deg2Rad));
+        UpdateBeamMesh(lampPosition - transform.position, low, high, side, beamLength * turnFade);
     }
 
     private Vector3 AimDirection(float angle, float side)
@@ -209,7 +213,7 @@ public class PlayerLights : MonoBehaviour
     /// Shapes the beam as a fan from the lamp between the two edges. UV x marks where each ray sits inside
     /// the full beam, so the shader softens the free edges and leaves hard the edges cut by the visor.
     /// </summary>
-    private void UpdateBeamMesh(Vector3 lampLocal, float low, float high, float side)
+    private void UpdateBeamMesh(Vector3 lampLocal, float low, float high, float side, float length)
     {
         float fullLow = lightAngle - beamHalfAngle;
         for (int i = 0; i <= beamSegments; i++)
@@ -219,7 +223,7 @@ public class PlayerLights : MonoBehaviour
             float across = (angle - fullLow) / (beamHalfAngle * 2f);
 
             beamVertices[i * 2] = lampLocal + direction * 0.05f;
-            beamVertices[i * 2 + 1] = lampLocal + direction * beamLength;
+            beamVertices[i * 2 + 1] = lampLocal + direction * length;
             beamUVs[i * 2] = new Vector2(across, 0f);
             beamUVs[i * 2 + 1] = new Vector2(across, 1f);
         }

@@ -17,7 +17,7 @@ Proyecto final del curso de 2.5D, derivado de los proyectos del curso **RocketBo
 
 - Menú, selección de nivel (se desbloquean al jugar), selección de color del submarino, ajustes y créditos.
 - Tres niveles hechos con Unity Terrain y un fondo con paralaje por perspectiva.
-- Obstáculos que se mueven (espinas, erizos, barras de roca giratorias) y rocas rompibles.
+- Obstáculos que se mueven (roca roja que sube y baja, setas que se estiran, erizos, barras de roca giratorias) y rocas rompibles.
 - Power ups: vida, torpedos y batería (la gasolina del juego).
 - Mesa de volumen con Master, Música y Efectos, guardada entre partidas.
 - Menú de pausa.
