@@ -193,7 +193,7 @@ Shader "YouAndTheDeep/UnderwaterSway"
             #pragma instancing_options renderinglayer
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
+            #include "Assets/Shaders/UnderwaterSwayInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"
             #include "Assets/Shaders/UnderwaterSway.hlsl"
             UW_SWAY_VERTEX(SwayLitPassVertex, LitPassVertex, positionOS)
@@ -245,7 +245,7 @@ Shader "YouAndTheDeep/UnderwaterSway"
 
             // -------------------------------------
             // Includes
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
+            #include "Assets/Shaders/UnderwaterSwayInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/ShadowCasterPass.hlsl"
             #include "Assets/Shaders/UnderwaterSway.hlsl"
             UW_SWAY_VERTEX(SwayShadowPassVertex, ShadowPassVertex, positionOS)
@@ -337,7 +337,7 @@ Shader "YouAndTheDeep/UnderwaterSway"
 
             // -------------------------------------
             // Includes
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
+            #include "Assets/Shaders/UnderwaterSwayInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitGBufferPass.hlsl"
             #include "Assets/Shaders/UnderwaterSway.hlsl"
             UW_SWAY_VERTEX(SwayLitGBufferPassVertex, LitGBufferPassVertex, positionOS)
@@ -384,7 +384,7 @@ Shader "YouAndTheDeep/UnderwaterSway"
 
             // -------------------------------------
             // Includes
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
+            #include "Assets/Shaders/UnderwaterSwayInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/DepthOnlyPass.hlsl"
             #include "Assets/Shaders/UnderwaterSway.hlsl"
             UW_SWAY_VERTEX(SwayDepthOnlyVertex, DepthOnlyVertex, position)
@@ -441,7 +441,7 @@ Shader "YouAndTheDeep/UnderwaterSway"
 
             // -------------------------------------
             // Includes
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
+            #include "Assets/Shaders/UnderwaterSwayInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitDepthNormalsPass.hlsl"
             #include "Assets/Shaders/UnderwaterSway.hlsl"
             UW_SWAY_VERTEX(SwayDepthNormalsVertex, DepthNormalsVertex, positionOS)
@@ -482,7 +482,7 @@ Shader "YouAndTheDeep/UnderwaterSway"
 
             // -------------------------------------
             // Includes
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
+            #include "Assets/Shaders/UnderwaterSwayInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitMetaPass.hlsl"
 
             ENDHLSL

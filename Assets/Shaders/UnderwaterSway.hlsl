@@ -1,11 +1,8 @@
 #ifndef UNDERWATER_SWAY_INCLUDED
 #define UNDERWATER_SWAY_INCLUDED
 
-// Per material sway settings (declared outside UnityPerMaterial, so these materials skip the SRP Batcher)
-float _SwayAmount;
-float _SwaySpeed;
-float _SwayHeight;
-float _WindResponse;
+// Per material sway settings (_SwayAmount, _SwaySpeed, _SwayHeight, _WindResponse) are declared
+// inside UnityPerMaterial in UnderwaterSwayInput.hlsl, which must be included before this file.
 
 // Set by UnderwaterWind.cs from the scene Wind Zone: xy = direction on the XZ plane, z = strength, w = turbulence.
 // Without a Wind Zone it is zero and plants keep a gentle idle sway along +X.
