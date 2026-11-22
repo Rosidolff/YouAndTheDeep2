@@ -2,35 +2,81 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Respawn point. When the submarine goes through it, it is saved in PlayerPrefs, so after dying,
-/// or after closing the game, the level starts again from here.
+/// Respawn point. When the submarine goes through it, the position of its SpawnPoint child is kept,
+/// so after dying the level starts again from there. Only a checkpoint further right than the saved one
+/// counts, so going back never moves the respawn backwards. The checkpoint is forgotten when the game closes.
 /// </summary>
 public class Checkpoint : MonoBehaviour
 {
-    [SerializeField] private int checkpointId = 1; // Unique number inside the level
-    [SerializeField] private ParticleSystem checkpointEffect;
+    [Header("Spawn Settings")]
+    [SerializeField] private Transform spawnPoint; // Where the submarine appears; move it in the Scene view
 
-    string saveKey;
+    private static bool hasCheckpoint;
+    private static Vector2 savedPosition;
+    private static string savedScene;
+
+    /// <summary>
+    /// Clears the checkpoint when Play starts in the Editor. Domain reload is off in this project,
+    /// so static fields would otherwise keep the values of the previous play session.
+    /// </summary>
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetOnPlay() => ClearCheckpoint();
 
     void Start()
     {
-        saveKey = "Checkpoint_" + SceneManager.GetActiveScene().name;
-
-        // If this is the saved checkpoint, the submarine starts here
-        if (PlayerPrefs.GetInt(saveKey, 0) == checkpointId)
-        {
-            FindAnyObjectByType<PlayerMovement>().transform.position = new Vector3(transform.position.x, transform.position.y, 0f);
-        }
+        ProcessSpawn();
     }
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player") && PlayerPrefs.GetInt(saveKey, 0) != checkpointId)
-        {
-            PlayerPrefs.SetInt(saveKey, checkpointId);
-            PlayerPrefs.Save();
-            if (checkpointEffect != null) checkpointEffect.Play();
-            Debug.Log("Checkpoint saved: " + checkpointId);
-        }
+        if (!other.CompareTag("Player")) return;
+
+        ProcessSave();
+    }
+
+    /// <summary>
+    /// Forgets the saved checkpoint, so the next level starts from the beginning.
+    /// </summary>
+    public static void ClearCheckpoint()
+    {
+        hasCheckpoint = false;
+    }
+
+    /// <summary>
+    /// Saves this checkpoint if it is further right than the saved one in this level.
+    /// </summary>
+    void ProcessSave()
+    {
+        string sceneName = SceneManager.GetActiveScene().name;
+        bool sameScene = hasCheckpoint && savedScene == sceneName;
+
+        if (sameScene && spawnPoint.position.x <= savedPosition.x) return; // Only move forward
+
+        hasCheckpoint = true;
+        savedPosition = spawnPoint.position;
+        savedScene = sceneName;
+    }
+
+    /// <summary>
+    /// If this is the saved checkpoint, moves the submarine to its SpawnPoint when the level loads.
+    /// </summary>
+    void ProcessSpawn()
+    {
+        if (!hasCheckpoint || savedScene != SceneManager.GetActiveScene().name) return;
+        if ((Vector2)spawnPoint.position != savedPosition) return;
+
+        Transform player = FindAnyObjectByType<PlayerMovement>().transform;
+        player.position = new Vector3(savedPosition.x, savedPosition.y, 0f);
+    }
+
+    /// <summary>
+    /// Draws the SpawnPoint in the Scene view so it can be placed without selecting it.
+    /// </summary>
+    void OnDrawGizmos()
+    {
+        if (spawnPoint == null) return;
+
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(spawnPoint.position, 0.75f);
     }
 }

@@ -4,8 +4,8 @@ using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Handles what the submarine touches: enemies and dangerous objects tagged "Explosion" take one point
-/// of health. When the submarine dies it explodes, stops responding and the level reloads from the
-/// last checkpoint after a short delay.
+/// of health. When the submarine dies it explodes, stops responding and the level restarts from the
+/// beginning after a short delay.
 /// </summary>
 public class CollisionManager : MonoBehaviour
 {

@@ -26,7 +26,7 @@ public class FinishLine : MonoBehaviour
 
             other.GetComponent<PlayerMovement>().enabled = false;
             scoreManager.ShowLevelScore(other.gameObject, currentLevel);
-            PlayerPrefs.DeleteKey("Checkpoint_" + SceneManager.GetActiveScene().name); // Next time the level starts from the beginning
+            Checkpoint.ClearCheckpoint(); // The next level starts from the beginning
 
             Invoke(nameof(NextLevel), reloadDelay); // Load the next level after the specified delay
         }

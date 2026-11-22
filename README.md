@@ -21,7 +21,7 @@ Final project of the 2.5D course, derived from the course projects **RocketBoost
 - Power ups: health, torpedoes and battery (the fuel of the game).
 - Volume board with Master, Music and SFX, saved between games.
 - Pause menu.
-- Saves the best score of each level, the last checkpoint and the highest level reached.
+- Saves the best score of each level and the highest level reached, with checkpoints inside each level.
 - Enemy spawn zones with crabs, seahorses, puffers, shrimps, octopuses and cuttlefish.
 - Post processing (bloom, vignette, colour grading) and dynamic lighting.
 - New features: a battery-powered head light that is needed to see, and torpedoes aimed with the mouse that break rocks to open the way.

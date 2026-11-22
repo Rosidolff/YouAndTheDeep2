@@ -21,7 +21,7 @@ Proyecto final del curso de 2.5D, derivado de los proyectos del curso **RocketBo
 - Power ups: vida, torpedos y batería (la gasolina del juego).
 - Mesa de volumen con Master, Música y Efectos, guardada entre partidas.
 - Menú de pausa.
-- Guarda la mejor puntuación de cada nivel, el último checkpoint y el nivel máximo alcanzado.
+- Guarda la mejor puntuación de cada nivel y el nivel máximo alcanzado, y hay checkpoints dentro de cada nivel.
 - Zonas de aparición de enemigos con cangrejos, caballitos de mar, peces globo, gambas, pulpos y sepias.
 - Posprocesado (bloom, viñeta, color) e iluminación dinámica.
 - Funcionalidades nuevas: una linterna con batería que hace falta para ver, y torpedos apuntados con el ratón que rompen rocas para abrir camino.
