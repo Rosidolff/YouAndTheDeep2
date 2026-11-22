@@ -5950,7 +5950,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c48f9970b233a14aa065460bf8263aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionManager
-  explosionAudioClip: {fileID: 8300000, guid: 558c923360273194ab2b15484e4bff5a, type: 3}
+  explosionAudioClip: {fileID: 8300000, guid: 50a7fb6e31eb5524c909cfb8813c4b15, type: 3}
   explosionParticlesSystem: {fileID: 6241284028710252605}
   reloadDelay: 2.5
 --- !u!82 &5716105452926706281
@@ -6301,7 +6301,7 @@ MonoBehaviour:
   mainEngineParticles: {fileID: 8751416991114693292}
   topThrusterParticles: {fileID: 4820795637375079509}
   bottomThrusterParticles: {fileID: 6493427444448662982}
-  thrustAudioClip: {fileID: 8300000, guid: e21c1a64ae7e4684c91d4ccbc7bbc2ca, type: 3}
+  thrustAudioClip: {fileID: 8300000, guid: 2e3235abe00c4cf58fb22980355e60b0, type: 3}
 --- !u!114 &6898592707534595536
 MonoBehaviour:
   m_ObjectHideFlags: 0

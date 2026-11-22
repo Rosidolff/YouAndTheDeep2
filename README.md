@@ -64,9 +64,9 @@ Reach the crack of light at the end of each level without running out of battery
 
 ## Credits
 
-Game design, development and the submarine model: **Juan Martinez (Rosidolff)**.
+Game design & development: **Juan Martinez (Rosidolff)**.
 
-Built from the course projects RocketBoost3D and SnowSurfer. Sea creatures, scenery, textures, music and sound effects come from free third-party assets; the full list with authors and licenses is in [Assets/Docs/Credits.md](Assets/Docs/Credits.md).
+Based on the project RocketBoost3D by Sergio Banderas. The submarine model is by Juan Martinez (Rosidolff); sea creatures, scenery, textures, music and sound effects come from free third-party assets; the full list with authors and licenses is in [Assets/Docs/Credits.md](Assets/Docs/Credits.md).
 
 ---
 
@@ -109,4 +109,4 @@ Llega a la grieta de luz del final de cada nivel sin quedarte sin batería.
 
 ### Créditos
 
-Diseño, desarrollo y modelo del submarino: **Juan Martinez (Rosidolff)**. Las criaturas, el escenario, las texturas, la música y los efectos de sonido son assets gratuitos de terceros; la lista completa con autores y licencias está en [Assets/Docs/Credits.md](Assets/Docs/Credits.md).
+Diseño y desarrollo: **Juan Martinez (Rosidolff)**. Basado en el proyecto RocketBoost3D de Sergio Banderas. El modelo del submarino es de Juan Martinez (Rosidolff); las criaturas, el escenario, las texturas, la música y los efectos de sonido son assets gratuitos de terceros; la lista completa con autores y licencias está en [Assets/Docs/Credits.md](Assets/Docs/Credits.md).
