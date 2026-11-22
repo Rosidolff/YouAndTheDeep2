@@ -51,7 +51,6 @@ public class PlayerLights : MonoBehaviour
     bool shining;
 
     public bool IsShining { get => shining; }
-    public float LightAngle { get => lightAngle; } // Degrees above (+) or below (-) the horizontal
 
     void OnEnable()
     {
@@ -157,7 +156,7 @@ public class PlayerLights : MonoBehaviour
     /// <summary>
     /// Turns the head light towards the mouse. The beam keeps inside the window of the visor: near the edge
     /// the part that would go into the hull is cut, and the real light narrows to match the visible beam.
-    /// When the submarine turns, the light swings with it and the visible beam shrinks and grows again.
+    /// When the submarine turns, the visible beam shrinks to nothing and grows again on the other side.
     /// </summary>
     private void ProcessAim()
     {
@@ -171,13 +170,13 @@ public class PlayerLights : MonoBehaviour
 
         float side = playerMovement.IsFacingRight ? 1f : -1f;
         Vector3 lampPosition = headLight.transform.position; // Placed in the prefab, inside the front lamp
-        Vector3 forward = Quaternion.Euler(0f, playerMovement.CurrentYaw, 0f) * AimDirection(middle, 1f); // The light swings with the turn
+        Vector3 forward = AimDirection(middle, side);
 
         headLight.transform.rotation = Quaternion.LookRotation((forward + Vector3.forward * depthAim).normalized, Vector3.up);
         headLight.spotAngle = high - low;
         headLight.innerSpotAngle = (high - low) * 0.8f;
 
-        // The visible beam shrinks to nothing halfway through a turn and grows again on the other side
+        // 1 facing right or left, 0 halfway through a turn
         float turnFade = Mathf.Abs(Mathf.Cos(playerMovement.CurrentYaw * Mathf.Deg2Rad));
         UpdateBeamMesh(lampPosition - transform.position, low, high, side, beamLength * turnFade);
     }

@@ -24,9 +24,6 @@ public class PlayerVisuals : MonoBehaviour
     [SerializeField] private Renderer turnStreak;
     [SerializeField, ColorUsage(false, true)] private Color flareColor = new Color(4f, 3.2f, 2f);
     [SerializeField] private float flareSize = 13f;
-    [SerializeField] private float flareFullAngle = 2f; // Light this close to the horizontal gives the full flare
-    [SerializeField] private float flareFadeAngle = 15f; // From this angle up or down only the minimum flare is left
-    [SerializeField, Range(0f, 1f)] private float flareMinStrength = 0.1f; // Flare left when the light points up or down
 
     PlayerMovement playerMovement;
     PlayerLights playerLights;
@@ -84,14 +81,11 @@ public class PlayerVisuals : MonoBehaviour
 
     /// <summary>
     /// Halfway through a turn the head light points at the camera, so a flare grows and fades.
-    /// It is full only when the light is aimed at the horizontal; aimed up or down it is just a small glow.
     /// </summary>
     private void ProcessTurnFlare()
     {
         float sine = Mathf.Sin(playerMovement.CurrentYaw * Mathf.Deg2Rad);
-        float aimFade = Mathf.InverseLerp(flareFullAngle, flareFadeAngle, Mathf.Abs(playerLights.LightAngle));
-        float aimStrength = Mathf.Lerp(1f, flareMinStrength, aimFade);
-        float strength = playerLights.IsShining ? sine * sine * sine * aimStrength : 0f; // No flare with the lights off
+        float strength = playerLights.IsShining ? sine * sine * sine : 0f; // No flare with the lights off
 
         SetFlare(turnFlare, strength, new Vector3(flareSize, flareSize, 1f) * strength);
         SetFlare(turnStreak, strength, new Vector3(flareSize * 2.2f, flareSize * 0.12f, 1f) * strength);
