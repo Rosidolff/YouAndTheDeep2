@@ -11,6 +11,7 @@ Proyecto final del curso de 2.5D, derivado de los proyectos del curso **RocketBo
 | Moverse | WASD / flechas / stick izquierdo |
 | Disparar un torpedo hacia el ratón | Clic izquierdo |
 | Encender y apagar la linterna | Clic derecho |
+| Luces alrededor del submarino en lugar de la linterna (gastan el doble) | F |
 | Pausa | Esc |
 
 ## Funcionalidades

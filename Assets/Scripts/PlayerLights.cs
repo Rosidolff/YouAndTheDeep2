@@ -16,6 +16,7 @@ public class PlayerLights : MonoBehaviour
 {
     [Header("Input Actions")]
     [SerializeField] private InputAction toggleLight;
+    [SerializeField] private InputAction toggleRingLights;
 
     [Header("Head Light")]
     [SerializeField] private Light headLight;
@@ -28,6 +29,10 @@ public class PlayerLights : MonoBehaviour
     [SerializeField] private float beamHalfAngle = 25f; // Half the opening of the beam
     [SerializeField] private float beamLength = 16f;
     [SerializeField] private int beamSegments = 16;
+
+    [Header("Ring Lights")]
+    [SerializeField] private GameObject ringLights; // Fixed beams all around the hull and a light that fills them
+    [SerializeField] private float ringLightsDrain = 1f; // Extra battery per second: 1 spends twice as fast
 
     [Header("Submarine Lights")]
     [SerializeField] private Light[] positionLights; // Lights that turn off with the head light
@@ -48,18 +53,21 @@ public class PlayerLights : MonoBehaviour
     float baseIntensity;
     float lightAngle;
     bool isOn = true;
+    bool isRingOn;
     bool shining;
 
-    public bool IsShining { get => shining; }
+    public bool IsShining { get => shining && !isRingOn; } // The head light is shining
 
     void OnEnable()
     {
         toggleLight.Enable();
+        toggleRingLights.Enable();
     }
 
     void OnDisable()
     {
         toggleLight.Disable();
+        toggleRingLights.Disable();
     }
 
     void Start()
@@ -91,7 +99,7 @@ public class PlayerLights : MonoBehaviour
     }
 
     /// <summary>
-    /// Turns the lights on or off when the toggle button is pressed.
+    /// Turns the lights on or off when the toggle buttons are pressed.
     /// </summary>
     private void ProcessToggle()
     {
@@ -99,11 +107,16 @@ public class PlayerLights : MonoBehaviour
         {
             isOn = !isOn;
         }
+        if (toggleRingLights.WasPressedThisFrame())
+        {
+            isRingOn = !isRingOn;
+        }
     }
 
     /// <summary>
     /// Spends battery while the lights are on, makes the head light flicker when the battery in use is low
     /// and switches everything off when the lights are turned off, a battery is being changed or they run out.
+    /// The ring lights replace the head light while they are on, and spend extra battery.
     /// </summary>
     private void ProcessBattery()
     {
@@ -112,9 +125,13 @@ public class PlayerLights : MonoBehaviour
         {
             SetLights(shouldShine);
         }
+
+        bool ringShining = shining && isRingOn;
+        ringLights.SetActive(ringShining);
         if (!shining) return;
 
-        playerBattery.UseBattery(Time.deltaTime);
+        float drain = ringShining ? 1f + ringLightsDrain : 1f;
+        playerBattery.UseBattery(Time.deltaTime * drain);
 
         float flicker = 1f;
         if (playerBattery.IsLow)
@@ -122,7 +139,8 @@ public class PlayerLights : MonoBehaviour
             flicker = Mathf.PerlinNoise(Time.time * 12f, 0f) > 0.35f ? 1f : 0.2f;
         }
         headLight.intensity = baseIntensity * flicker;
-        beamRenderer.enabled = flicker > 0.5f; // The visible beam blinks with the light
+        headLight.enabled = !ringShining;
+        beamRenderer.enabled = !ringShining && flicker > 0.5f; // The visible beam blinks with the light
     }
 
     /// <summary>

@@ -11,6 +11,7 @@ Final project of the 2.5D course, derived from the course projects **RocketBoost
 | Move | WASD / arrow keys / left stick |
 | Fire a torpedo towards the mouse | Left click |
 | Head light on / off | Right click |
+| Lights all around the submarine instead of the head light (twice the battery) | F |
 | Pause | Esc |
 
 ## Features
