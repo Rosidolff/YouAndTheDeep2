@@ -13,6 +13,7 @@ public class MenuManager : MonoBehaviour
     public void PlayGame()
     {
         Checkpoint.ClearCheckpoint();
+        ScoreManager.ResetTotalScore();
         SceneManager.LoadScene("Level1");
         
     }
@@ -64,6 +65,7 @@ public class MenuManager : MonoBehaviour
     public void GoToLevel(int level)
     {
         Checkpoint.ClearCheckpoint();
+        ScoreManager.ResetTotalScore();
         SceneManager.LoadScene($"Level{level}");
     }
 

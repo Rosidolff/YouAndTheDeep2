@@ -31,7 +31,7 @@ public class FinishLine : MonoBehaviour
             finishEffect.Play(); // Play the finish effect particles
 
             other.GetComponent<PlayerMovement>().enabled = false;
-            scoreManager.ShowLevelScore(other.gameObject, currentLevel);
+            scoreManager.ShowLevelScore(currentLevel);
             Checkpoint.ClearCheckpoint(); // The next level starts from the beginning
 
             Invoke(nameof(NextLevel), reloadDelay); // Load the next level after the specified delay
