@@ -2379,7 +2379,7 @@ Light:
   m_CullingMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_RenderingLayerMask: 1
+  m_RenderingLayerMask: 3
   m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
@@ -2630,11 +2630,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightOrb
   floatHeight: 0.25
-  floatSpeed: 1.1
-  pulseSpeed: 2
-  pulseAmount: 0.3
+  floatDuration: 2.8
   orbLight: {fileID: 3449707396382574622}
   halo: {fileID: 1732631512469047687}
+  pulseAmount: 0.3
+  pulseDuration: 1.6
 --- !u!1 &6971269374999223628
 GameObject:
   m_ObjectHideFlags: 0

@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Torpedo fired by the submarine. It damages what it hits, explodes and goes back to the pool,
-/// or goes back on its own when its life time ends. Trigger zones never stop it.
+/// or goes back on its own when its life time ends. Trigger zones and the invisible ceiling never stop it.
 /// </summary>
 public class BulletController : MonoBehaviour
 {
@@ -36,6 +36,7 @@ public class BulletController : MonoBehaviour
         if (other.CompareTag("Player")) return;
         if (other.CompareTag("PowerUp")) return;
         if (other.isTrigger) return;
+        if (other.name.StartsWith("CeilingLimit")) return; // the invisible ceiling only stops the submarine
 
         hasHit = true;
 
