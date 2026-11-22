@@ -12,9 +12,15 @@ public class FinishLine : MonoBehaviour
 
     [SerializeField] private float reloadDelay = 4f; // Delay before loading the next scene
     [SerializeField] private ParticleSystem finishEffect; // Particle effect to play when the player crosses the finish line
-    [SerializeField] private ScoreManager scoreManager;
 
+    ScoreManager scoreManager;
     bool finished;
+
+    void Start()
+    {
+        // The finish line is a prefab, so it finds the score panel of the scene instead of keeping a reference
+        scoreManager = FindAnyObjectByType<ScoreManager>();
+    }
 
     void OnTriggerEnter(Collider other)
     {
