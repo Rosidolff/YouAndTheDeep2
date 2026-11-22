@@ -70,6 +70,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e19c54858e9d4cf4d9f790e8385103e3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7135425539862126329}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e19c54858e9d4cf4d9f790e8385103e3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6936290225981317730}
   m_SourcePrefab: {fileID: 100100000, guid: e19c54858e9d4cf4d9f790e8385103e3, type: 3}
 --- !u!1 &6425191178504561083 stripped
 GameObject:
@@ -112,3 +115,17 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.8449665, y: 1.0804763, z: 1.2675239}
   m_Center: {x: 0.0000019073486, y: 0.49112558, z: -0.046741247}
+--- !u!114 &6936290225981317730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6425191178504561083}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef3a26355820c4e4ea45c666ccfc23fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RotatingObstacle
+  duration: 6
+  rotationDirection: {x: 0, y: 360, z: 0}
