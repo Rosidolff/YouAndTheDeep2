@@ -68,7 +68,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a9e35933645a3034d90a2caadf11e586, type: 2}
+  - {fileID: 2100000, guid: e46631db655a16e4c8f6551d9ee97b5c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -148,10 +148,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: PillarDeco
       objectReference: {fileID: 0}
-    - target: {fileID: 8346648707161151868, guid: 20148fe8002c0134f91886070bae0228, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: a9e35933645a3034d90a2caadf11e586, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -218,10 +214,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: PillarDeco (1)
       objectReference: {fileID: 0}
-    - target: {fileID: 8346648707161151868, guid: 20148fe8002c0134f91886070bae0228, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: a9e35933645a3034d90a2caadf11e586, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
