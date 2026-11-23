@@ -1,7 +1,7 @@
 # You and the Deep
 
-![You and the Deep](Docs/Media/title.png)
-<!-- SCREENSHOT: main menu. Save it as Docs/Media/title.png -->
+![You and the Deep](Media/title.png)
+<!-- SCREENSHOT: main menu. Save it as Media/title.png -->
 
 A 2.5D underwater game made in Unity 6 (6000.6.3f1, URP) by **Juan Martinez (Rosidolff)**.
 
@@ -26,8 +26,8 @@ Reach the crack of light at the end of each level without running out of battery
 - **Save resources.** Each torpedo kept is worth 20 points and each second of battery left is worth 3 points.
 - **Dying costs you.** You go back to the last checkpoint with only your base battery and base torpedoes. Everything you had gathered stays at the bottom.
 
-![Gameplay](Docs/Media/gameplay.gif)
-<!-- GIF: the submarine moving with its light on and firing a torpedo. Save it as Docs/Media/gameplay.gif -->
+![Gameplay](Media/gameplay.gif)
+<!-- GIF: the submarine moving with its light on and firing a torpedo. Save it as Media/gameplay.gif -->
 
 ## Controls
 
@@ -47,8 +47,8 @@ Reach the crack of light at the end of each level without running out of battery
 | 2 | **Ruins** | A sunken temple full of rocks to break. |
 | 3 | **The Caves** | Dark tunnels and old bones. The hardest one. |
 
-![Levels](Docs/Media/levels.png)
-<!-- SCREENSHOT: one level, or a collage of the three. Save it as Docs/Media/levels.png -->
+![Levels](Media/levels.png)
+<!-- SCREENSHOT: one level, or a collage of the three. Save it as Media/levels.png -->
 
 ## Features
 
