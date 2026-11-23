@@ -112,3 +112,9 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Documentos privados: viven fuera del repo, en ..\YouAndTheDeep2_Docs
+/[Aa]ssets/Docs/Desviaciones.md*
+/[Aa]ssets/Docs/GuiaPlantillaNiveles.md*
+/[Aa]ssets/Docs/GuiaPaletaTerrain.md*
+/[Aa]ssets/Docs/Nomenclatura.md*

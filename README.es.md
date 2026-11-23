@@ -33,7 +33,7 @@ Cada torpedo que conserves vale 20 puntos y cada segundo de batería que te qued
 
 ## Estructura del proyecto
 
-`Assets/Scripts` (todos los scripts del juego), `Prefabs`, `Scenes`, `PowerUps`, `Audio`, `Particles`, `Material`, `Models`, `Terrain`, `YouAndTheDeepAssets` (arte, música y sonido de terceros), `Docs/Desviaciones.md` (diferencias con los proyectos del curso).
+`Assets/Scripts` (todos los scripts del juego), `Prefabs`, `Scenes`, `PowerUps`, `Audio`, `Particles`, `Material`, `Models`, `Terrain`, `YouAndTheDeepAssets` (arte, música y sonido de terceros), `Docs/Credits.md` (créditos y licencias).
 
 ## Enlaces
 
