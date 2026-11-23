@@ -33,7 +33,7 @@ public class FinishLine : MonoBehaviour
             finishEffect.Play(); // Play the finish effect particles
 
             other.GetComponent<PlayerMovement>().enabled = false;
-            other.GetComponent<PlayerHealthManager>().MakeInvulnerable();
+            other.GetComponent<PlayerHealth>().MakeInvulnerable();
             other.GetComponent<AudioSource>().PlayOneShot(victoryAudioClip);
             scoreManager.ShowLevelScore(currentLevel);
             Checkpoint.ClearCheckpoint(); // The next level starts from the beginning

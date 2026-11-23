@@ -10,19 +10,19 @@ using TMPro;
 /// </summary>
 public class ScoreManager : MonoBehaviour
 {
-    [SerializeField] TextMeshProUGUI hudScoreText;
+    [SerializeField] private TextMeshProUGUI hudScoreText;
 
     [Header("Score Panel")]
-    [SerializeField] GameObject scorePanel;
-    [SerializeField] RectTransform scoreWindow; // Pops in when the panel opens
-    [SerializeField] TextMeshProUGUI levelText;
-    [SerializeField] TextMeshProUGUI torpedoesText;
-    [SerializeField] TextMeshProUGUI batteryText;
-    [SerializeField] TextMeshProUGUI scoreText;
-    [SerializeField] TextMeshProUGUI bestText;
-    [SerializeField] TextMeshProUGUI totalText;
-    [SerializeField] GameObject newBestBadge;
-    [SerializeField] float countDuration = 1.2f; // Seconds the score takes to count up
+    [SerializeField] private GameObject scorePanel;
+    [SerializeField] private RectTransform scoreWindow; // Pops in when the panel opens
+    [SerializeField] private TextMeshProUGUI levelText;
+    [SerializeField] private TextMeshProUGUI torpedoesText;
+    [SerializeField] private TextMeshProUGUI batteryText;
+    [SerializeField] private TextMeshProUGUI scoreText;
+    [SerializeField] private TextMeshProUGUI bestText;
+    [SerializeField] private TextMeshProUGUI totalText;
+    [SerializeField] private GameObject newBestBadge;
+    [SerializeField] private float countDuration = 1.2f; // Seconds the score takes to count up
 
     [Header("Points")]
     [SerializeField] private int pointsPerTorpedo = 20;
@@ -31,7 +31,7 @@ public class ScoreManager : MonoBehaviour
     private static int previousLevelsScore; // Points won in the levels already finished in this game
 
     PlayerShooting playerShooting;
-    PlayerBatteryManager playerBattery;
+    PlayerBattery playerBattery;
     bool levelFinished;
 
     /// <summary>
@@ -44,7 +44,7 @@ public class ScoreManager : MonoBehaviour
     void Start()
     {
         playerShooting = FindAnyObjectByType<PlayerShooting>();
-        playerBattery = FindAnyObjectByType<PlayerBatteryManager>();
+        playerBattery = FindAnyObjectByType<PlayerBattery>();
     }
 
     void OnDestroy()

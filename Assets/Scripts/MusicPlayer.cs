@@ -56,7 +56,7 @@ public class MusicPlayer : MonoBehaviour
         if (current != this) return;
 
         bool sameSong = false;
-        foreach (AudioSource source in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
+        foreach (AudioSource source in FindObjectsByType<AudioSource>())
         {
             if (source == audioSource || source.outputAudioMixerGroup != audioSource.outputAudioMixerGroup) continue;
 

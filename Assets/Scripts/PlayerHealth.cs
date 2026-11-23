@@ -6,7 +6,7 @@ using UnityEngine;
 /// be hurt while it blinks (like the player of the 2D platform project). At zero health the
 /// CollisionManager destroys the submarine. Once the finish line is crossed nothing can hurt it.
 /// </summary>
-public class PlayerHealthManager : MonoBehaviour
+public class PlayerHealth : MonoBehaviour
 {
     [SerializeField] private int maxHealth = 3;
 

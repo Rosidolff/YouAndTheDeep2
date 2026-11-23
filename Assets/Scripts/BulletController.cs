@@ -7,8 +7,8 @@ using UnityEngine;
 public class BulletController : MonoBehaviour
 {
     [Header("Bullet Settings")]
-    [SerializeField] private float BulletlifeTime = 1f;
-    [SerializeField] private ParticleSystem impactParticlesSystem;
+    [SerializeField] private float bulletLifeTime = 1f;
+    [SerializeField] private ParticleSystem impactParticleSystem;
 
     private int damage;
     private bool hasHit;
@@ -17,7 +17,7 @@ public class BulletController : MonoBehaviour
     {
         hasHit = false;
         CancelInvoke(nameof(DeactivateBullet));
-        Invoke(nameof(DeactivateBullet), BulletlifeTime);
+        Invoke(nameof(DeactivateBullet), bulletLifeTime);
     }
 
     public void SetDamage(int bulletDamage)
@@ -40,14 +40,14 @@ public class BulletController : MonoBehaviour
 
         hasHit = true;
 
-        ObstacleHealthManager obstacleHealth = other.GetComponentInParent<ObstacleHealthManager>();
+        ObstacleHealth obstacleHealth = other.GetComponentInParent<ObstacleHealth>();
 
         if (obstacleHealth != null)
         {
             obstacleHealth.TakeDamage(damage);
         }
 
-        ParticleSystem impact = Instantiate(impactParticlesSystem);
+        ParticleSystem impact = Instantiate(impactParticleSystem);
         impact.transform.position = transform.position;
         impact.Play();
         impact.GetComponent<AudioSource>().Play(); // The impact sound lives on the impact particles

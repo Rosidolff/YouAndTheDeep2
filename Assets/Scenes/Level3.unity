@@ -9865,10 +9865,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 7101203233598045681, guid: 385d676526eaa3b43973e57f2f9b781e, type: 3}
-      propertyPath: currentLevel
-      value: 3
-      objectReference: {fileID: 0}
     - target: {fileID: 6336294181681493486, guid: 385d676526eaa3b43973e57f2f9b781e, type: 3}
       propertyPath: m_Name
       value: SYS_FinishLine
@@ -9912,6 +9908,10 @@ PrefabInstance:
     - target: {fileID: 6464594661214421629, guid: 385d676526eaa3b43973e57f2f9b781e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7101203233598045681, guid: 385d676526eaa3b43973e57f2f9b781e, type: 3}
+      propertyPath: currentLevel
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18181,16 +18181,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 534ef5b558797f548aee87912dbaee70, type: 3}
---- !u!4 &7700100002 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6676471004677706041, guid: 534ef5b558797f548aee87912dbaee70, type: 3}
-  m_PrefabInstance: {fileID: 7700100001}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 7700100002}
+  - {fileID: 7700100001}
   - {fileID: 18854127}
   - {fileID: 593231215}
   - {fileID: 1134675150}

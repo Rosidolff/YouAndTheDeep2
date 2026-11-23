@@ -15,7 +15,7 @@ public class PlayerShooting : MonoBehaviour
     [Header("Shooting Settings")]
     [SerializeField] private float bulletSpeed = 20f;
     [SerializeField] private float bulletRate = 0.25f;
-    [SerializeField] private int BulletDamage = 1;
+    [SerializeField] private int bulletDamage = 1;
     [SerializeField] private bool singleTorpedo = true;
 
     [SerializeField] private Transform bulletSpawnPoint;
@@ -71,7 +71,7 @@ public class PlayerShooting : MonoBehaviour
             // Get a torpedo from the object pool.
             GameObject bullet = bulletPool.GetObjectFromPool();
             activeBullet = bullet;
-            bullet.GetComponent<BulletController>().SetDamage(BulletDamage);
+            bullet.GetComponent<BulletController>().SetDamage(bulletDamage);
             // Set the torpedo's position and rotation to the spawn point.
             bullet.transform.position = bulletSpawnPoint.position;
             bullet.transform.rotation = bulletSpawnPoint.rotation;

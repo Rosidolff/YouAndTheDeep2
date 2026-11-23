@@ -5975,7 +5975,6 @@ GameObject:
   - component: {fileID: 2368400246125422937}
   - component: {fileID: 4399939959572380530}
   - component: {fileID: 6898592707534595536}
-  - component: {fileID: 89302539966805664}
   - component: {fileID: 5361005245186559874}
   - component: {fileID: 2818597421695942179}
   - component: {fileID: 4615513193459532835}
@@ -6050,7 +6049,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionManager
   explosionAudioClip: {fileID: 8300000, guid: 6a94ca57607e78e4e9aacfedf4669484, type: 3}
-  explosionParticlesSystem: {fileID: 6241284028710252605}
+  explosionParticleSystem: {fileID: 6241284028710252605}
   reloadDelay: 2.5
 --- !u!82 &5716105452926706281
 AudioSource:
@@ -6174,7 +6173,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3496f39987cb43029d7d9a72004b6e70, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthManager
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 3
   numberOfBlinks: 5
   blinkDuration: 0.1
@@ -6195,7 +6194,7 @@ MonoBehaviour:
   emptyReloadSeconds: 0
   bulletSpeed: 20
   bulletRate: 0.25
-  BulletDamage: 1
+  bulletDamage: 1
   singleTorpedo: 1
   bulletSpawnPoint: {fileID: 4920839948796841976}
 --- !u!136 &2368400246125422937
@@ -6417,20 +6416,6 @@ MonoBehaviour:
   startBatteries: 2
   switchDarkness: 0.5
   lowBatterySeconds: 20
---- !u!114 &89302539966805664
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3978753647428395362}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 95562e3581ffc154a9220c8f7fb3b3a8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TorpedoLoader
-  retractDistance: 0.7
-  reloadTime: 0.3
 --- !u!114 &5361005245186559874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6454,6 +6439,8 @@ MonoBehaviour:
   turnStreak: {fileID: 4627734454988987722}
   flareColor: {r: 4, g: 3.2, b: 2, a: 1}
   flareSize: 13
+  retractDistance: 0.7
+  reloadTime: 0.3
 --- !u!114 &2818597421695942179
 MonoBehaviour:
   m_ObjectHideFlags: 0

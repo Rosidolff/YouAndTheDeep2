@@ -16,7 +16,7 @@ public class PowerUpManager : MonoBehaviour
         {
             if (powerUpData.PowerUpType == "Health")
             {
-                other.GetComponent<PlayerHealthManager>()
+                other.GetComponent<PlayerHealth>()
                     .RecoverHealth(powerUpData.PowerUpValue);
             }
             else if (powerUpData.PowerUpType == "Ammo")
@@ -26,7 +26,7 @@ public class PowerUpManager : MonoBehaviour
             }
             else if (powerUpData.PowerUpType == "Battery")
             {
-                other.GetComponent<PlayerBatteryManager>()
+                other.GetComponent<PlayerBattery>()
                     .RecoverBattery(powerUpData.PowerUpValue);
             }
 

@@ -6,7 +6,7 @@ using UnityEngine;
 /// for a moment while the next one connects. There is no limit of batteries, and the light time left
 /// at the end of a level adds to the score.
 /// </summary>
-public class PlayerBatteryManager : MonoBehaviour
+public class PlayerBattery : MonoBehaviour
 {
     [Header("Battery Settings")]
     [SerializeField] private float secondsPerBattery = 45f;

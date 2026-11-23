@@ -110,9 +110,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf9c106d86304ec7ae0a5ac9b948c24b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObstacleHealthManager
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleHealth
   currentHealth: 2
-  explosionParticlesSystem: {fileID: 7890335764494960559, guid: 3b1cdd68906551940ada0b648181c337, type: 3}
+  explosionParticleSystem: {fileID: 7890335764494960559, guid: 3b1cdd68906551940ada0b648181c337, type: 3}
   shakeStrength: 0.15
   shakeDuration: 0.2
 --- !u!1001 &8854767165365553136

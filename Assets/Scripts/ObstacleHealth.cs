@@ -5,10 +5,10 @@ using UnityEngine;
 /// Health of anything the torpedoes can destroy: breakable rocks and enemies. It shakes when hit,
 /// and explodes when its health reaches zero.
 /// </summary>
-public class ObstacleHealthManager : MonoBehaviour
+public class ObstacleHealth : MonoBehaviour
 {
     [SerializeField] private int currentHealth = 3;
-    [SerializeField] private ParticleSystem explosionParticlesSystem;
+    [SerializeField] private ParticleSystem explosionParticleSystem;
 
     [Header("Hit Settings")]
     [SerializeField] private float shakeStrength = 0.15f;
@@ -29,7 +29,7 @@ public class ObstacleHealthManager : MonoBehaviour
         }
         else
         {
-            ParticleSystem explosion = Instantiate(explosionParticlesSystem);
+            ParticleSystem explosion = Instantiate(explosionParticleSystem);
             explosion.transform.position = transform.position;
             explosion.Play();
 

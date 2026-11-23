@@ -1,8 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
 /// Gives life to the submarine model: shows the selected submarine colour, tilts it when it goes up or down,
 /// moves the rudder, rocks it gently while idle and flashes the head light when it turns around (only while the lights are on).
+/// It also shows the loaded torpedo in the tubes: it hides when a torpedo is fired and slides back out when the next one is ready.
 /// </summary>
 public class PlayerVisuals : MonoBehaviour
 {
@@ -25,12 +27,20 @@ public class PlayerVisuals : MonoBehaviour
     [SerializeField, ColorUsage(false, true)] private Color flareColor = new Color(4f, 3.2f, 2f);
     [SerializeField] private float flareSize = 13f;
 
+    [Header("Torpedo Tubes")]
+    [SerializeField] private float retractDistance = 0.7f;
+    [SerializeField] private float reloadTime = 0.3f;
+
     PlayerMovement playerMovement;
     PlayerLights playerLights;
+    PlayerShooting playerShooting;
     Transform rudder;
     MaterialPropertyBlock flareBlock;
     float currentPitch;
     float currentRudder;
+    List<Transform> tubeTorpedoes = new List<Transform>();
+    List<Vector3> restPositions = new List<Vector3>();
+    float loadProgress = 1f;
 
     static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
@@ -38,12 +48,14 @@ public class PlayerVisuals : MonoBehaviour
     {
         playerMovement = GetComponent<PlayerMovement>();
         playerLights = GetComponent<PlayerLights>();
+        playerShooting = GetComponent<PlayerShooting>();
         flareBlock = new MaterialPropertyBlock();
 
         // Activate the selected submarine model
         Transform model = visual.GetChild(PlayerPrefs.GetInt("SelectedCharacter", 0));
         model.gameObject.SetActive(true);
         rudder = model.Find("Rudder");
+        FindTubeTorpedoes(model);
     }
 
     void Update()
@@ -51,6 +63,7 @@ public class PlayerVisuals : MonoBehaviour
         ProcessTilt();
         ProcessRudder();
         ProcessTurnFlare();
+        ProcessTubeTorpedoes();
     }
 
     /// <summary>
@@ -107,5 +120,35 @@ public class PlayerVisuals : MonoBehaviour
         flare.GetPropertyBlock(flareBlock);
         flareBlock.SetColor(BaseColorId, color);
         flare.SetPropertyBlock(flareBlock);
+    }
+
+    /// <summary>
+    /// Finds the torpedoes inside the tubes of the active submarine model.
+    /// </summary>
+    private void FindTubeTorpedoes(Transform model)
+    {
+        foreach (Transform child in model.GetComponentsInChildren<Transform>(true))
+        {
+            if (!child.name.StartsWith("TubeTorpedo")) continue;
+
+            tubeTorpedoes.Add(child);
+            restPositions.Add(child.localPosition);
+        }
+    }
+
+    /// <summary>
+    /// Hides the tube torpedoes while there is no torpedo ready, and slides them back out when it is.
+    /// </summary>
+    private void ProcessTubeTorpedoes()
+    {
+        bool ready = playerShooting.IsTorpedoLoaded;
+        loadProgress = ready ? Mathf.MoveTowards(loadProgress, 1f, Time.deltaTime / reloadTime) : 0f;
+
+        float eased = Mathf.SmoothStep(0f, 1f, loadProgress);
+        for (int i = 0; i < tubeTorpedoes.Count; i++)
+        {
+            tubeTorpedoes[i].gameObject.SetActive(ready);
+            tubeTorpedoes[i].localPosition = restPositions[i] + Vector3.back * ((1f - eased) * retractDistance);
+        }
     }
 }

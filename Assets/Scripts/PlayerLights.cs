@@ -49,7 +49,7 @@ public class PlayerLights : MonoBehaviour
     [SerializeField] private Color darkAmbient = new Color(0.008f, 0.012f, 0.016f);
     [SerializeField] private float fadeDuration = 1.5f;
 
-    PlayerBatteryManager playerBattery;
+    PlayerBattery playerBattery;
     PlayerMovement playerMovement;
     Renderer beamRenderer;
     Mesh beamMesh;
@@ -80,7 +80,7 @@ public class PlayerLights : MonoBehaviour
 
     void Start()
     {
-        playerBattery = GetComponent<PlayerBatteryManager>();
+        playerBattery = GetComponent<PlayerBattery>();
         playerMovement = GetComponent<PlayerMovement>();
         beamRenderer = lightBeam.GetComponent<Renderer>();
         CreateBeamMesh();

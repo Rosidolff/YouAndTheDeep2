@@ -14,13 +14,13 @@ public class LowLightVignette : MonoBehaviour
     [SerializeField] private float pulseSpeed = 3f;
     [SerializeField] private Color warningColor = Color.black;
 
-    PlayerBatteryManager playerBattery;
+    PlayerBattery playerBattery;
     Vignette vignette;
     Color normalColor;
 
     void Start()
     {
-        playerBattery = FindAnyObjectByType<PlayerBatteryManager>();
+        playerBattery = FindAnyObjectByType<PlayerBattery>();
         Volume volume = GetComponent<Volume>();
         volume.profile.TryGet(out vignette); // 'profile' makes a copy for this scene, 'sharedProfile' is the asset
         normalColor = vignette.color.value;

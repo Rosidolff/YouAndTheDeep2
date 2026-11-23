@@ -116,14 +116,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 1302697356341982256}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4de775a81d654ea45bf8aa533add4cc8, type: 3}
+  m_Script: {fileID: 11500000, guid: c69337c213e99594c873c6ee54bfdc2c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyInflate
-  inflatedScale: 2
-  inflateDuration: 0.6
+  m_EditorClassIdentifier: Assembly-CSharp::ScalingObstacle
+  scaleMultiplier: 2
+  duration: 0.6
+  delay: 0
   holdTime: 1.2
   restTime: 1.5
-  startDelay: 0
+  growEase: 27
+  onlyVertical: 0
 --- !u!114 &1902078318707736069
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135,9 +137,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf9c106d86304ec7ae0a5ac9b948c24b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObstacleHealthManager
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleHealth
   currentHealth: 2
-  explosionParticlesSystem: {fileID: 7890335764494960559, guid: 3b1cdd68906551940ada0b648181c337, type: 3}
+  explosionParticleSystem: {fileID: 7890335764494960559, guid: 3b1cdd68906551940ada0b648181c337, type: 3}
   shakeStrength: 0.15
   shakeDuration: 0.2
 --- !u!1001 &1431076580705652048

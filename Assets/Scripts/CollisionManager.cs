@@ -13,20 +13,20 @@ public class CollisionManager : MonoBehaviour
     [SerializeField] private AudioClip explosionAudioClip;
 
     [Header("Particle Systems")]
-    [SerializeField] private ParticleSystem explosionParticlesSystem;
+    [SerializeField] private ParticleSystem explosionParticleSystem;
 
     [Header("Death Settings")]
     [SerializeField] private float reloadDelay = 2.5f;
 
     AudioSource audioSource;
-    private PlayerHealthManager playerHealth;
+    private PlayerHealth playerHealth;
 
     bool isControllable = true;
 
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
-        playerHealth = GetComponent<PlayerHealthManager>();
+        playerHealth = GetComponent<PlayerHealth>();
     }
 
     void OnCollisionEnter(Collision collision)
@@ -47,7 +47,7 @@ public class CollisionManager : MonoBehaviour
     {
         if (!isControllable) return;
 
-        manageCollision(explosionAudioClip, explosionParticlesSystem);
+        ManageCollision(explosionAudioClip, explosionParticleSystem);
         Invoke(nameof(ReloadScene), reloadDelay);
     }
 
@@ -55,7 +55,7 @@ public class CollisionManager : MonoBehaviour
     /// Manages the collision response by disabling player control, stopping any ongoing audio,
     /// playing the specified audio clip and particle system, and disabling the PlayerMovement script to prevent further movement.
     /// </summary>
-    void manageCollision(AudioClip audioClip, ParticleSystem particleSystem)
+    void ManageCollision(AudioClip audioClip, ParticleSystem particleSystem)
     {
         isControllable = false;
         audioSource.Stop();

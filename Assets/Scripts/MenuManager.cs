@@ -6,7 +6,6 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public class MenuManager : MonoBehaviour
 {
-
     /// <summary>
     /// Start a new game from the first level when the Play button is clicked. The levels already
     /// reached can be chosen in the level selection.
@@ -29,14 +28,14 @@ public class MenuManager : MonoBehaviour
     /// </summary>
     public void GoToMenu()
     {
-        SceneManager.LoadScene("Menu");        
+        SceneManager.LoadScene("Menu");
     }
 
     /// <summary>
     /// Load the character selection scene when the Select Character button is clicked
     /// </summary>
     public void GoToSelectCharacter()
-    {        
+    {
         SceneManager.LoadScene("SelectCharacter");
     }
 
@@ -67,18 +66,15 @@ public class MenuManager : MonoBehaviour
         SceneManager.LoadScene($"Level{level}");
     }
 
-
     /// <summary>
     /// Store the selected character index in PlayerPrefs
     /// </summary>
     /// <param name="characterIndex"></param>
     public void SelectCharacter(int characterIndex)
-    {        
+    {
         PlayerPrefs.SetInt("SelectedCharacter", characterIndex);
         PlayerPrefs.Save();
-        
+
         SceneManager.LoadScene("Menu");
     }
-
-
 }

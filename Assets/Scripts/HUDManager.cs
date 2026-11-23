@@ -11,30 +11,30 @@ using TMPro;
 public class HUDManager : MonoBehaviour
 {
     [Header("Batteries")]
-    [SerializeField] Transform batteryRow; // Horizontal layout with the battery icons
-    [SerializeField] GameObject batteryTemplate; // First icon; the others are copies of it
-    [SerializeField] GameObject lowBatteryWarning;
-    [SerializeField] Color batteryColor = new Color(0.55f, 0.9f, 0.95f);
-    [SerializeField] Color lowBatteryColor = new Color(1f, 0.6f, 0.2f);
+    [SerializeField] private Transform batteryRow; // Horizontal layout with the battery icons
+    [SerializeField] private GameObject batteryTemplate; // First icon; the others are copies of it
+    [SerializeField] private GameObject lowBatteryWarning;
+    [SerializeField] private Color batteryColor = new Color(0.55f, 0.9f, 0.95f);
+    [SerializeField] private Color lowBatteryColor = new Color(1f, 0.6f, 0.2f);
 
     [Header("Health")]
-    [SerializeField] Image[] healthIcons;
-    [SerializeField] Sprite fullHealthSprite;
-    [SerializeField] Sprite emptyHealthSprite;
+    [SerializeField] private Image[] healthIcons;
+    [SerializeField] private Sprite fullHealthSprite;
+    [SerializeField] private Sprite emptyHealthSprite;
 
     [Header("Torpedoes")]
-    [SerializeField] TextMeshProUGUI ammoText;
+    [SerializeField] private TextMeshProUGUI ammoText;
 
-    PlayerHealthManager playerHealth;
+    PlayerHealth playerHealth;
     PlayerShooting playerShooting;
-    PlayerBatteryManager playerBattery;
+    PlayerBattery playerBattery;
     List<GameObject> batteryIcons = new List<GameObject>();
 
     void Start()
     {
-        playerHealth = FindAnyObjectByType<PlayerHealthManager>();
+        playerHealth = FindAnyObjectByType<PlayerHealth>();
         playerShooting = FindAnyObjectByType<PlayerShooting>();
-        playerBattery = FindAnyObjectByType<PlayerBatteryManager>();
+        playerBattery = FindAnyObjectByType<PlayerBattery>();
         batteryIcons.Add(batteryTemplate);
     }
 

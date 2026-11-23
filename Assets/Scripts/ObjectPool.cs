@@ -11,16 +11,13 @@ public class ObjectPool : MonoBehaviour
 
     private List<GameObject> objectPoolList = new List<GameObject>();
 
-
-
     void Start()
     {
-        // Create the pool of objects
         CreatePool();
     }
 
     /// <summary>
-    /// Create a pool of objects and add them to the pool list
+    /// Create a pool of objects based on the specified pool size and object prefab
     /// </summary>
     private void CreatePool()
     {
@@ -30,9 +27,8 @@ public class ObjectPool : MonoBehaviour
         }
     }
 
-
     /// <summary>
-    ///  Instantiate new Object and add it to the pool list
+    /// Instantiate new Object and add it to the pool list
     /// </summary>
     /// <returns>GameObject</returns>
     private GameObject CreateNewObject()
@@ -47,10 +43,10 @@ public class ObjectPool : MonoBehaviour
         return newObject;
     }
 
-/// <summary>
-/// Get an object from the pool. If no inactive object is found, create a new one and return it.
-/// </summary>
-/// <returns></returns>
+    /// <summary>
+    /// Get an object from the pool
+    /// </summary>
+    /// <returns>GameObject</returns>
     public GameObject GetObjectFromPool()
     {
         // Find an inactive object in the pool list
@@ -58,9 +54,9 @@ public class ObjectPool : MonoBehaviour
 
         if (theObject == null)
         {
-            // If no inactive object is found, create a new one and return it
             theObject = CreateNewObject();
         }
+
         theObject.SetActive(true);
         return theObject;
     }
