@@ -44,7 +44,7 @@ public class ProjectileController : MonoBehaviour
         if (other.CompareTag("Player")) return;
         if (other.CompareTag("PowerUp")) return;
         if (other.isTrigger) return;
-        if (other.name.StartsWith("CeilingLimit")) return; // the invisible ceiling only stops the submarine
+        if (other.CompareTag("Ceiling")) return; // The invisible ceiling only stops the submarine
 
         hasHit = true;
 

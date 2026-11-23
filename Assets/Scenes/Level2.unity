@@ -471,7 +471,7 @@ GameObject:
   - component: {fileID: 60371067}
   m_Layer: 6
   m_Name: CeilingLimit_05
-  m_TagString: Untagged
+  m_TagString: Ceiling
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -524,7 +524,7 @@ GameObject:
   - component: {fileID: 112729085}
   m_Layer: 6
   m_Name: CeilingLimit_03
-  m_TagString: Untagged
+  m_TagString: Ceiling
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2613,7 +2613,7 @@ GameObject:
   - component: {fileID: 448444318}
   m_Layer: 6
   m_Name: CeilingLimit_11
-  m_TagString: Untagged
+  m_TagString: Ceiling
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5116,7 +5116,7 @@ GameObject:
   - component: {fileID: 649770231}
   m_Layer: 6
   m_Name: CeilingLimit_02
-  m_TagString: Untagged
+  m_TagString: Ceiling
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5169,7 +5169,7 @@ GameObject:
   - component: {fileID: 650272466}
   m_Layer: 6
   m_Name: CeilingLimit_12
-  m_TagString: Untagged
+  m_TagString: Ceiling
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5928,7 +5928,7 @@ GameObject:
   - component: {fileID: 743410537}
   m_Layer: 6
   m_Name: CeilingLimit_07
-  m_TagString: Untagged
+  m_TagString: Ceiling
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11841,7 +11841,7 @@ GameObject:
   - component: {fileID: 1443780886}
   m_Layer: 6
   m_Name: CeilingLimit
-  m_TagString: Untagged
+  m_TagString: Ceiling
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11934,7 +11934,7 @@ GameObject:
   - component: {fileID: 1459398386}
   m_Layer: 6
   m_Name: CeilingLimit_04
-  m_TagString: Untagged
+  m_TagString: Ceiling
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11987,7 +11987,7 @@ GameObject:
   - component: {fileID: 1460020788}
   m_Layer: 6
   m_Name: CeilingLimit_09
-  m_TagString: Untagged
+  m_TagString: Ceiling
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -13915,7 +13915,7 @@ GameObject:
   - component: {fileID: 1662777515}
   m_Layer: 6
   m_Name: CeilingLimit_13
-  m_TagString: Untagged
+  m_TagString: Ceiling
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -14034,7 +14034,7 @@ GameObject:
   - component: {fileID: 1669777118}
   m_Layer: 6
   m_Name: CeilingLimit_08
-  m_TagString: Untagged
+  m_TagString: Ceiling
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -14640,7 +14640,7 @@ GameObject:
   - component: {fileID: 1707654470}
   m_Layer: 6
   m_Name: CeilingLimit_06
-  m_TagString: Untagged
+  m_TagString: Ceiling
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15932,7 +15932,7 @@ GameObject:
   - component: {fileID: 1810122073}
   m_Layer: 6
   m_Name: CeilingLimit_10
-  m_TagString: Untagged
+  m_TagString: Ceiling
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
