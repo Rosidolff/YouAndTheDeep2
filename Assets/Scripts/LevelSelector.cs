@@ -3,7 +3,8 @@ using UnityEngine.UI;
 
 
 /// <summary>
-/// Enables only the level buttons the player has already unlocked.
+/// Enables only the level buttons the player has already unlocked. A level is unlocked when the
+/// finish line of the level before it is crossed; locked levels show in grey and can't be clicked.
 /// </summary>
 public class LevelSelector : MonoBehaviour
 {
@@ -19,8 +20,16 @@ public class LevelSelector : MonoBehaviour
         for (int i = 0; i < levels.childCount; i++)
         {
             Button levelButton = levels.GetChild(i).GetComponent<Button>();
-             // Enable the button if the level is unlocked
-            levelButton.interactable = (i < unLockedLevel);
+            // Enable the button if the level is unlocked
+            bool unlocked = i < unLockedLevel;
+            levelButton.interactable = unlocked;
+            if (unlocked) continue;
+
+            // The button only greys its target graphic, so the other texts of the level are greyed here
+            foreach (Graphic graphic in levelButton.GetComponentsInChildren<Graphic>())
+            {
+                if (graphic != levelButton.targetGraphic) graphic.color *= levelButton.colors.disabledColor;
+            }
         }
 
     }

@@ -7,20 +7,13 @@ using UnityEngine.SceneManagement;
 public class MenuManager : MonoBehaviour
 {
 
-    [SerializeField] private int lastLevel = 3; // Number of the last level of the game
-
     /// <summary>
-    /// Load the highest level reached when the Play button is clicked. It starts from the beginning
-    /// of that level: between games only the level is saved, not the checkpoint inside it.
+    /// Start a new game from the first level when the Play button is clicked. The levels already
+    /// reached can be chosen in the level selection.
     /// </summary>
     public void PlayGame()
     {
-        Checkpoint.ClearCheckpoint();
-        ScoreManager.ResetTotalScore();
-
-        // After the last level UnlockedLevel is one more than the levels there are, so keep it in range
-        int level = Mathf.Min(PlayerPrefs.GetInt("UnlockedLevel", 1), lastLevel);
-        SceneManager.LoadScene($"Level{level}");
+        GoToLevel(1);
     }
 
     /// <summary>

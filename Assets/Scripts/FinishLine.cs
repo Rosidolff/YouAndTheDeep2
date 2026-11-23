@@ -2,8 +2,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// End of a level. When the submarine reaches it, the resources it kept are turned into the level score,
-/// the next level is unlocked and loaded, and the last level goes back to the menu.
+/// End of a level. When the submarine reaches it, a victory sound plays, nothing can hurt it any more,
+/// the resources it kept are turned into the level score and the next level is unlocked. After a moment
+/// the next level loads, and the last level goes to the credits.
 /// </summary>
 public class FinishLine : MonoBehaviour
 {
@@ -12,6 +13,7 @@ public class FinishLine : MonoBehaviour
 
     [SerializeField] private float reloadDelay = 4f; // Delay before loading the next scene
     [SerializeField] private ParticleSystem finishEffect; // Particle effect to play when the player crosses the finish line
+    [SerializeField] private AudioClip victoryAudioClip;
 
     ScoreManager scoreManager;
     bool finished;
@@ -31,14 +33,17 @@ public class FinishLine : MonoBehaviour
             finishEffect.Play(); // Play the finish effect particles
 
             other.GetComponent<PlayerMovement>().enabled = false;
+            other.GetComponent<PlayerHealthManager>().MakeInvulnerable();
+            other.GetComponent<AudioSource>().PlayOneShot(victoryAudioClip);
             scoreManager.ShowLevelScore(currentLevel);
             Checkpoint.ClearCheckpoint(); // The next level starts from the beginning
+            UnlockNextLevel(); // Saved now, so it counts even if the game is closed on the score screen
 
             Invoke(nameof(NextLevel), reloadDelay); // Load the next level after the specified delay
         }
     }
 
-    void NextLevel()
+    void UnlockNextLevel()
     {
         int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel", 1);
 
@@ -47,7 +52,10 @@ public class FinishLine : MonoBehaviour
             PlayerPrefs.SetInt("UnlockedLevel", currentLevel + 1); // Unlock the next level
         }
         PlayerPrefs.Save();
+    }
 
+    void NextLevel()
+    {
         if (currentLevel >= lastLevel) // If the player has completed the last level, go back to the main menu
         {
             SceneManager.LoadScene("Credits");

@@ -2293,6 +2293,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 757362968}
   m_CullTransparentMesh: 1
+--- !u!114 &766576727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 766576724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 625d447af56a4fa6889363de74938ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &766576724
 GameObject:
   m_ObjectHideFlags: 0
@@ -2303,6 +2315,7 @@ GameObject:
   m_Component:
   - component: {fileID: 766576726}
   - component: {fileID: 766576725}
+  - component: {fileID: 766576727}
   m_Layer: 0
   m_Name: Music
   m_TagString: Untagged

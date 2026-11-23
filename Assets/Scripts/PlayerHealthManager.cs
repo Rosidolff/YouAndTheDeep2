@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Health of the submarine. Each hit takes one point; then the submarine blinks for a moment and can't
 /// be hurt while it blinks (like the player of the 2D platform project). At zero health the
-/// CollisionManager destroys the submarine.
+/// CollisionManager destroys the submarine. Once the finish line is crossed nothing can hurt it.
 /// </summary>
 public class PlayerHealthManager : MonoBehaviour
 {
@@ -16,6 +16,7 @@ public class PlayerHealthManager : MonoBehaviour
 
     private int currentHealth;
     private bool isInvulnerable;
+    private bool levelCompleted;
 
     private CollisionManager collisionManager;
     private Renderer[] modelRenderers;
@@ -32,7 +33,7 @@ public class PlayerHealthManager : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if (isInvulnerable || currentHealth <= 0) return;
+        if (isInvulnerable || levelCompleted || currentHealth <= 0) return;
 
         currentHealth -= damage;
         Debug.Log("Health: " + currentHealth);
@@ -68,6 +69,14 @@ public class PlayerHealthManager : MonoBehaviour
     private void SetModelVisible(bool visible)
     {
         foreach (Renderer modelRenderer in modelRenderers) modelRenderer.enabled = visible;
+    }
+
+    /// <summary>
+    /// Called by the finish line: the submarine can't be hurt until the next level loads.
+    /// </summary>
+    public void MakeInvulnerable()
+    {
+        levelCompleted = true;
     }
 
     public void RecoverHealth(int amount)

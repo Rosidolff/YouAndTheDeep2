@@ -11,6 +11,8 @@ using UnityEngine.InputSystem;
 /// The small round position lights have an unlit material, so they always show flat in the dark.
 /// When the lights go off, or the battery runs out, the whole scene slowly sinks into darkness: the level
 /// keeps its own lighting settings, and this script only fades them out and back.
+/// Each switch makes a click, and the ring lights hum while they are on (an AudioSource with a loop
+/// on the ring lights object, so it plays and stops with them) to warn that they spend more battery.
 /// </summary>
 public class PlayerLights : MonoBehaviour
 {
@@ -36,6 +38,12 @@ public class PlayerLights : MonoBehaviour
 
     [Header("Submarine Lights")]
     [SerializeField] private Light[] positionLights; // Lights that turn off with the head light
+
+    [Header("Audio Settings")]
+    [SerializeField] private AudioSource lightsAudioSource; // Its own source, so the engine sound never cuts the clicks
+    [SerializeField] private AudioClip lightOnAudioClip;
+    [SerializeField] private AudioClip lightOffAudioClip;
+    [SerializeField] private AudioClip ringLightsAudioClip;
 
     [Header("Darkness Settings")]
     [SerializeField] private Color darkAmbient = new Color(0.008f, 0.012f, 0.016f);
@@ -99,17 +107,19 @@ public class PlayerLights : MonoBehaviour
     }
 
     /// <summary>
-    /// Turns the lights on or off when the toggle buttons are pressed.
+    /// Turns the lights on or off when the toggle buttons are pressed, with a click.
     /// </summary>
     private void ProcessToggle()
     {
         if (toggleLight.WasPressedThisFrame())
         {
             isOn = !isOn;
+            lightsAudioSource.PlayOneShot(isOn ? lightOnAudioClip : lightOffAudioClip);
         }
         if (toggleRingLights.WasPressedThisFrame())
         {
             isRingOn = !isRingOn;
+            lightsAudioSource.PlayOneShot(isRingOn ? ringLightsAudioClip : lightOffAudioClip);
         }
     }
 

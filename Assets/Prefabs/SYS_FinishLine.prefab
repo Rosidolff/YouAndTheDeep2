@@ -360,6 +360,7 @@ MonoBehaviour:
   lastLevel: 3
   reloadDelay: 4
   finishEffect: {fileID: 837552647212678951}
+  victoryAudioClip: {fileID: 8300000, guid: 2f08fde410aa5944f905b838e16aa591, type: 3}
 --- !u!1001 &5351767016059769898
 PrefabInstance:
   m_ObjectHideFlags: 0

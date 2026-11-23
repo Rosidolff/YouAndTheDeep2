@@ -1,17 +1,28 @@
+using DG.Tweening;
 using UnityEngine;
 using TMPro;
 
 /// <summary>
 /// Turns the resources the submarine keeps into points: each torpedo and each second of battery left
 /// are worth points. The HUD shows the score live, adding the points won in the previous levels.
-/// At the end of a level it shows the result, keeps the total for the next level and saves the best
-/// score of each level.
+/// At the end of a level it opens the score window with the result (the score counts up from zero),
+/// keeps the total for the next level and saves the best score of each level.
 /// </summary>
 public class ScoreManager : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI hudScoreText;
-    [SerializeField] TextMeshProUGUI scoreText;
+
+    [Header("Score Panel")]
     [SerializeField] GameObject scorePanel;
+    [SerializeField] RectTransform scoreWindow; // Pops in when the panel opens
+    [SerializeField] TextMeshProUGUI levelText;
+    [SerializeField] TextMeshProUGUI torpedoesText;
+    [SerializeField] TextMeshProUGUI batteryText;
+    [SerializeField] TextMeshProUGUI scoreText;
+    [SerializeField] TextMeshProUGUI bestText;
+    [SerializeField] TextMeshProUGUI totalText;
+    [SerializeField] GameObject newBestBadge;
+    [SerializeField] float countDuration = 1.2f; // Seconds the score takes to count up
 
     [Header("Points")]
     [SerializeField] private int pointsPerTorpedo = 20;
@@ -34,6 +45,11 @@ public class ScoreManager : MonoBehaviour
     {
         playerShooting = FindAnyObjectByType<PlayerShooting>();
         playerBattery = FindAnyObjectByType<PlayerBatteryManager>();
+    }
+
+    void OnDestroy()
+    {
+        DOTween.Kill(this);
     }
 
     void Update()
@@ -74,16 +90,30 @@ public class ScoreManager : MonoBehaviour
         // Save the best score of this level
         string key = "HighScore_Level" + level;
         int highScore = PlayerPrefs.GetInt(key, 0);
-        if (score > highScore)
+        bool isNewBest = score > highScore;
+        if (isNewBest)
         {
             highScore = score;
             PlayerPrefs.SetInt(key, highScore);
             PlayerPrefs.Save();
         }
 
+        int torpedoes = playerShooting.CurrentAmmo;
+        int batterySeconds = BatterySeconds();
+
         scorePanel.SetActive(true);
-        scoreText.text = $"Torpedoes kept: {playerShooting.CurrentAmmo} x {pointsPerTorpedo}\n"
-            + $"Battery kept: {BatterySeconds()} s x {pointsPerBatterySecond}\n\n"
-            + $"SCORE {score:00000}\nBEST {highScore:00000}\n\nTOTAL {previousLevelsScore:00000}";
+        levelText.text = $"LEVEL {level}";
+        torpedoesText.text = $"{torpedoes} x {pointsPerTorpedo}    <color=#FFC740>{torpedoes * pointsPerTorpedo}</color>";
+        batteryText.text = $"{batterySeconds} s x {pointsPerBatterySecond}    <color=#FFC740>{batterySeconds * pointsPerBatterySecond}</color>";
+        bestText.text = $"<color=#8CE6F2>BEST</color>   {highScore:00000}";
+        totalText.text = $"<color=#8CE6F2>TOTAL</color>   {previousLevelsScore:00000}";
+        newBestBadge.SetActive(isNewBest);
+
+        // The window pops in and the score counts up from zero
+        scoreWindow.localScale = Vector3.one * 0.85f;
+        scoreWindow.DOScale(1f, 0.35f).SetEase(Ease.OutBack).SetTarget(this);
+        scoreText.text = "00000";
+        DOTween.To(() => 0, value => scoreText.text = value.ToString("00000"), score, countDuration)
+            .SetDelay(0.3f).SetTarget(this);
     }
 }
