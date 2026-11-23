@@ -29,20 +29,44 @@ public class HUDManager : MonoBehaviour
     PlayerShooting playerShooting;
     PlayerBattery playerBattery;
     List<GameObject> batteryIcons = new List<GameObject>();
+    List<Image> batteryFills = new List<Image>();
+    List<Image> batteryGlows = new List<Image>();
+    int shownAmmo = -1;
 
     void Start()
     {
         playerHealth = FindAnyObjectByType<PlayerHealth>();
         playerShooting = FindAnyObjectByType<PlayerShooting>();
         playerBattery = FindAnyObjectByType<PlayerBattery>();
-        batteryIcons.Add(batteryTemplate);
+        AddBatteryIcon(batteryTemplate);
     }
 
     void Update()
     {
         ShowBatteries();
         ShowHealth();
-        ammoText.text = "x " + playerShooting.CurrentAmmo;
+        ShowAmmo();
+    }
+
+    /// <summary>
+    /// Writes the torpedoes left only when the number changes, so no new text is made every frame.
+    /// </summary>
+    private void ShowAmmo()
+    {
+        if (playerShooting.CurrentAmmo == shownAmmo) return;
+
+        shownAmmo = playerShooting.CurrentAmmo;
+        ammoText.text = "x " + shownAmmo;
+    }
+
+    /// <summary>
+    /// Adds a battery icon to the row and keeps its Fill and Glow images, so they are not searched every frame.
+    /// </summary>
+    private void AddBatteryIcon(GameObject icon)
+    {
+        batteryIcons.Add(icon);
+        batteryFills.Add(icon.transform.Find("Fill").GetComponent<Image>());
+        batteryGlows.Add(icon.transform.Find("Glow").GetComponent<Image>());
     }
 
     /// <summary>
@@ -55,7 +79,7 @@ public class HUDManager : MonoBehaviour
         // Add copies of the first icon when the submarine picks up more batteries
         while (batteryIcons.Count < count)
         {
-            batteryIcons.Add(Instantiate(batteryTemplate, batteryRow));
+            AddBatteryIcon(Instantiate(batteryTemplate, batteryRow));
         }
 
         bool low = playerBattery.IsLow;
@@ -65,7 +89,7 @@ public class HUDManager : MonoBehaviour
         {
             bool inUse = i == count - 1;
             batteryIcons[i].SetActive(i < count);
-            SetBatteryIcon(batteryIcons[i], inUse ? currentCharge : 1f, inUse && low ? lowBatteryColor : batteryColor);
+            SetBatteryIcon(i, inUse ? currentCharge : 1f, inUse && low ? lowBatteryColor : batteryColor);
         }
 
         lowBatteryWarning.SetActive(low);
@@ -74,10 +98,10 @@ public class HUDManager : MonoBehaviour
     /// <summary>
     /// Fills a battery icon and its glow up to the given charge, from the bottom.
     /// </summary>
-    private void SetBatteryIcon(GameObject icon, float charge, Color color)
+    private void SetBatteryIcon(int index, float charge, Color color)
     {
-        Image fill = icon.transform.Find("Fill").GetComponent<Image>();
-        Image glow = icon.transform.Find("Glow").GetComponent<Image>();
+        Image fill = batteryFills[index];
+        Image glow = batteryGlows[index];
 
         fill.fillAmount = charge;
         fill.color = color;

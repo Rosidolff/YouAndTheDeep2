@@ -33,6 +33,7 @@ public class ScoreManager : MonoBehaviour
     PlayerShooting playerShooting;
     PlayerBattery playerBattery;
     bool levelFinished;
+    int shownScore = -1;
 
     /// <summary>
     /// Clears the total when Play starts in the Editor. Domain reload is off in this project,
@@ -56,7 +57,12 @@ public class ScoreManager : MonoBehaviour
     {
         if (levelFinished) return; // The level points are already added to the total
 
-        hudScoreText.text = (previousLevelsScore + CalculateScore()).ToString("00000");
+        // Only write the text when the score changes, so no new text is made every frame
+        int score = previousLevelsScore + CalculateScore();
+        if (score == shownScore) return;
+
+        shownScore = score;
+        hudScoreText.text = score.ToString("00000");
     }
 
     /// <summary>

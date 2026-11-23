@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 1682930339092965379}
   - component: {fileID: 2421098881845654444}
   - component: {fileID: 4781346085941405078}
-  - component: {fileID: 5911554753944291908}
   - component: {fileID: 5753045580998783296}
   - component: {fileID: 1902078318707736069}
   m_Layer: 8
@@ -85,28 +84,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &5911554753944291908
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1302697356341982256}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8efaa0f6c6165834eb2370782ae23bab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  movementType: 3
-  patrolAxis: {x: 1, y: 0, z: 0}
-  patrolDistance: 5
-  patrolSpeed: 1.2
-  chaseSpeed: 2.6
-  groundCheckDistance: 6
-  detectRadius: 11
-  loseRadius: 17
-  faceMovement: 0
-  turnSpeed: 240
 --- !u!114 &5753045580998783296
 MonoBehaviour:
   m_ObjectHideFlags: 0

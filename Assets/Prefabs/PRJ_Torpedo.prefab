@@ -4872,7 +4872,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6d4f4b96f4736e74b984707ef603af72, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BulletController
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileController
   bulletLifeTime: 1
   impactParticleSystem: {fileID: 4215957056758678640}
 --- !u!82 &6153914840910114921

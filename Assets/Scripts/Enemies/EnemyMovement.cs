@@ -1,15 +1,15 @@
 using UnityEngine;
 
 /// <summary>
-/// Moves a sea creature in one of four ways, chosen in the Inspector:
+/// Moves a sea creature in one of three ways, chosen in the Inspector:
 /// ChaseOnGround (crabs walk along the floor and chase the submarine when they see it),
 /// ChaseSwimming (seahorses swim after the submarine), Patrol (squids swim back and forth along one axis,
-/// without chasing) and Still (puffers and urchins stay in their place).
+/// without chasing). Creatures that stay in their place (puffers and urchins) don't need this component.
 /// Walls and the floor are found with raycasts against the "Floor" layer.
 /// </summary>
 public class EnemyMovement : MonoBehaviour
 {
-    public enum MovementType { ChaseOnGround, ChaseSwimming, Patrol, Still }
+    public enum MovementType { ChaseOnGround, ChaseSwimming, Patrol }
 
     [Header("Movement Settings")]
     [SerializeField] private MovementType movementType = MovementType.ChaseOnGround;

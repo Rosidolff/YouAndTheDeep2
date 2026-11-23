@@ -6,8 +6,6 @@ TagManager:
   tags:
   - Explosion
   - PowerUp
-  - LandingPad
-  - LaunchPad
   layers:
   - Default
   - TransparentFX

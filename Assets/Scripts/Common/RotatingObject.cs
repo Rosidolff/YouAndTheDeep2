@@ -2,9 +2,9 @@ using UnityEngine;
 using DG.Tweening;
 
 /// <summary>
-/// Obstacle that spins forever around the given axis.
+/// Spins forever around the given axis. Generic: used by obstacles, enemies and power ups.
 /// </summary>
-public class RotatingObstacle : MonoBehaviour
+public class RotatingObject : MonoBehaviour
 {
     [SerializeField] private float duration = 2f;
     [SerializeField] private Vector3 rotationDirection = new Vector3(0, 0, 90);

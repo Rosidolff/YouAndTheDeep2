@@ -3,8 +3,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// The lights of the submarine: the head light, which points towards the mouse, and the fill light that keeps
-/// the hull readable. They turn on and off together with the right button and spend battery while on.
+/// The lights of the submarine: the head light, which points towards the mouse, and the other lights of the hull
+/// (positionLights). They turn on and off together with the right button and spend battery while on.
 /// The head light object is placed by hand in the prefab, inside the front lamp; this script only turns it.
 /// It shines out of the lamp through a window of about 100 degrees: the beam can turn
 /// up and down inside that window, and when it reaches the edge the hull cuts it with a hard border.

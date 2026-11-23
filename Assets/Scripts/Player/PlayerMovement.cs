@@ -35,8 +35,6 @@ public class PlayerMovement : MonoBehaviour
     Rigidbody rb;
     AudioSource audioSource;
     PlayerShooting playerShooting;
-    Transform shootPoint;
-    Vector3 shootPointOffset;
     Vector2 moveInput;
     float currentYaw;
 
@@ -67,8 +65,6 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         audioSource = GetComponent<AudioSource>();
         playerShooting = GetComponent<PlayerShooting>();
-        shootPoint = pivot.Find("ShootPoint");
-        shootPointOffset = shootPoint.localPosition;
 
         rb.useGravity = false; // Neutral buoyancy: the submarine stays where you leave it
         rb.freezeRotation = true;
@@ -146,14 +142,13 @@ public class PlayerMovement : MonoBehaviour
     }
 
     /// <summary>
-    /// When the shoot button is pressed, points the shoot point towards the mouse and fires a torpedo.
+    /// When the shoot button is pressed, fires a torpedo towards the mouse.
     /// </summary>
     private void ProcessShooting()
     {
         if (shoot.WasPressedThisFrame())
         {
-            AimShootPoint(GetMouseAngle());
-            playerShooting.Shoot();
+            playerShooting.Shoot(GetMouseAngle(), IsFacingRight);
         }
     }
 
@@ -173,18 +168,6 @@ public class PlayerMovement : MonoBehaviour
         float side = IsFacingRight ? 1f : -1f;
         float angle = Mathf.Atan2(toMouse.y, toMouse.x * side) * Mathf.Rad2Deg;
         return Mathf.Clamp(angle, -aimHalfAngle, aimHalfAngle);
-    }
-
-    /// <summary>
-    /// Places the shoot point at the bow, rotated by the given angle, always on the side the submarine faces.
-    /// </summary>
-    private void AimShootPoint(float angle)
-    {
-        float side = IsFacingRight ? 1f : -1f;
-        Quaternion turn = Quaternion.Euler(0f, 0f, angle * side);
-
-        shootPoint.position = transform.position + turn * new Vector3(shootPointOffset.x * side, shootPointOffset.y, 0f);
-        shootPoint.rotation = turn * Quaternion.Euler(0f, 0f, -90f * side);
     }
 
     /// <summary>

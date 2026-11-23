@@ -122,6 +122,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ef3a26355820c4e4ea45c666ccfc23fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RotatingObstacle
+  m_EditorClassIdentifier: Assembly-CSharp::RotatingObject
   duration: 6
   rotationDirection: {x: 0, y: 360, z: 0}

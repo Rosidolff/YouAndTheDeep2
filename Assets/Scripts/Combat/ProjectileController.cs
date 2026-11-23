@@ -1,10 +1,10 @@
 using UnityEngine;
 
 /// <summary>
-/// Torpedo fired by the submarine. It damages what it hits, explodes with an impact sound and goes back to the pool,
+/// Projectile fired by the submarine (today, the torpedo). It damages what it hits, explodes with an impact sound and goes back to the pool,
 /// or goes back on its own when its life time ends. Trigger zones and the invisible ceiling never stop it.
 /// </summary>
-public class BulletController : MonoBehaviour
+public class ProjectileController : MonoBehaviour
 {
     [Header("Bullet Settings")]
     [SerializeField] private float bulletLifeTime = 1f;

@@ -40,5 +40,6 @@ public class ObstacleHealth : MonoBehaviour
     private void OnDestroy()
     {
         transform.DOKill();
+        if (transform.childCount > 0) transform.GetChild(0).DOKill(); // The hit shake runs on the model
     }
 }
