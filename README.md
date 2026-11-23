@@ -1,13 +1,12 @@
 # You and the Deep
 
-![You and the Deep](Media/title.png)
-<!-- SCREENSHOT: main menu. Save it as Media/title.png -->
+![You and the Deep](Media/title.jpg)
 
 A 2.5D underwater game made in Unity 6 (6000.6.3f1, URP) by **Juan Martinez (Rosidolff)**.
 
 *In the deep, only your own light keeps the dark away...*
 
-**Play it on itch.io:** _link pending_ · **Gameplay video:** _link pending_
+**Play it on itch.io:** [rosidolff.itch.io/you-and-the-deep](https://rosidolff.itch.io/you-and-the-deep) · **Gameplay video:** _link pending_
 
 [Español más abajo](#español)
 
@@ -27,7 +26,6 @@ Reach the crack of light at the end of each level without running out of battery
 - **Dying costs you.** You go back to the last checkpoint with only your base battery and base torpedoes. Everything you had gathered stays at the bottom.
 
 ![Gameplay](Media/gameplay.gif)
-<!-- GIF: the submarine moving with its light on and firing a torpedo. Save it as Media/gameplay.gif -->
 
 ## Controls
 
@@ -47,8 +45,7 @@ Reach the crack of light at the end of each level without running out of battery
 | 2 | **Ruins** | A sunken temple full of rocks to break. |
 | 3 | **The Caves** | Dark tunnels and old bones. The hardest one. |
 
-![Levels](Media/levels.png)
-<!-- SCREENSHOT: one level, or a collage of the three. Save it as Media/levels.png -->
+![Levels](Media/levels.jpg)
 
 ## Features
 
@@ -61,6 +58,17 @@ Reach the crack of light at the end of each level without running out of battery
 - Checkpoints. The best score of each level and the highest level reached are saved.
 - Post-processing (bloom, vignette, colour grading) and dynamic lighting.
 - **New features:** a battery-powered head light that you need in order to see, and torpedoes aimed with the mouse.
+- English and Spanish, switchable from the settings.
+
+### The mechanics in action
+
+| Head light, ring lights and low battery | Torpedoes break rocks and enemies |
+|---|---|
+| ![Light](Media/light.gif) | ![Torpedoes](Media/torpedo.gif) |
+| **Moving obstacles** | **Power-ups** |
+| ![Obstacles](Media/obstacles.gif) | ![Power-ups](Media/powerups.gif) |
+
+![Enemies](Media/enemies.jpg)
 
 ## Credits
 

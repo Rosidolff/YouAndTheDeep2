@@ -1,45 +1,75 @@
 # You and the Deep
 
-Juego submarino en 2.5D hecho en Unity 6 (6000.6.3f1, URP). Pilotas a **Deep**, un pequeño submarino, por cuevas oscuras buscando el origen de una luz extraña. La linterna es tu vida: sin batería solo verás los orbes luminosos que la recargan. Los torpedos y la batería que te queden al final de cada nivel son tu puntuación.
+![You and the Deep](Media/title.jpg)
 
-Proyecto final del curso de 2.5D, derivado de los proyectos del curso **RocketBoost3D** (jugabilidad) y **SnowSurfer** (menús y progresión).
+Juego submarino en 2.5D hecho en Unity 6 (6000.6.3f1, URP) por **Juan Martinez (Rosidolff)**.
+
+*En lo más profundo, solo tu propia luz te guarda de la oscuridad...*
+
+**Juégalo en itch.io:** [rosidolff.itch.io/you-and-the-deep](https://rosidolff.itch.io/you-and-the-deep) · [English version](README.md)
+
+## Historia
+
+Deep, un pequeño submarino de exploración, pierde el contacto con la superficie en mitad de una inmersión. La radio calla y arriba queda demasiado lejos: solo quedáis tú y el abismo. Allí abajo no llega el sol. Solo ves lo que alumbra tu foco, y el foco se come la batería.
+
+En el fondo, una luz extraña se filtra por grietas en la roca. Cada grieta te lleva más hondo, más cerca del lugar de donde sale esa luz. Cada batería que encuentras es más tiempo de luz y cada torpedo es una roca menos entre tú y la siguiente grieta. Lo que conserves al final es tu puntuación.
+
+## Cómo se juega
+
+Llega a la grieta de luz del final de cada nivel sin quedarte sin batería.
+
+- **La luz es tu combustible.** El foco gasta batería. Sin ella casi no ves nada, solo los orbes brillantes que te dan baterías nuevas.
+- **Los torpedos abren camino.** Rompen rocas y acaban con los enemigos.
+- **Ahorra recursos.** Cada torpedo que guardes vale 20 puntos y cada segundo de batería que te quede vale 3.
+- **Morir se paga.** Vuelves al último checkpoint solo con la batería y los torpedos de base. Todo lo que habías reunido se queda en el fondo.
+
+![Gameplay](Media/gameplay.gif)
 
 ## Controles
 
 | Acción | Tecla |
 |---|---|
-| Moverse | WASD / flechas / stick izquierdo |
+| Moverse | WASD / flechas |
 | Disparar un torpedo hacia el ratón | Clic izquierdo |
-| Encender y apagar la linterna | Clic derecho |
-| Luces alrededor del submarino en lugar de la linterna (gastan el doble) | F |
+| Encender / apagar el foco | Clic derecho |
+| Luces en corona alrededor del casco (doble de batería) | F |
 | Pausa | Esc |
+
+## Niveles
+
+| | Nivel | |
+|---|---|---|
+| 1 | **Tutorial** | Aprende a moverte, alumbrar y disparar. |
+| 2 | **Ruins** | Un templo hundido lleno de rocas que romper. |
+| 3 | **The Caves** | Túneles oscuros y huesos antiguos. El más difícil. |
+
+![Niveles](Media/levels.jpg)
 
 ## Funcionalidades
 
-- Menú, selección de nivel (se desbloquean al jugar), selección de color del submarino, ajustes y créditos.
-- Tres niveles hechos con Unity Terrain y un fondo con paralaje por perspectiva.
-- Obstáculos que se mueven (roca roja que sube y baja, setas que se estiran, erizos, barras de roca giratorias) y rocas rompibles.
-- Power ups: vida, torpedos y batería (la gasolina del juego).
-- Mesa de volumen con Master, Música y Efectos, guardada entre partidas.
-- Menú de pausa.
-- Guarda la mejor puntuación de cada nivel y el nivel máximo alcanzado, y hay checkpoints dentro de cada nivel.
-- Zonas de aparición de enemigos con cangrejos, caballitos de mar, peces globo, gambas, pulpos y sepias.
-- Posprocesado (bloom, viñeta, color) e iluminación dinámica.
-- Funcionalidades nuevas: una linterna con batería que hace falta para ver, y torpedos apuntados con el ratón que rompen rocas para abrir camino.
+- Menú principal, selección de nivel (se desbloquean al jugar), selección de color del submarino, ajustes y créditos.
+- Menú de pausa con mesa de volumen (Master, Música y Efectos) que se guarda entre partidas.
+- Obstáculos que se mueven: rocas rojas que suben y bajan, setas que se estiran y erizos que se inflan.
+- Rocas rompibles que cierran el paso.
+- Power ups: vida, torpedos y baterías (la gasolina del juego).
+- Enemigos: cangrejos, caballitos de mar, peces globo, gambas, pulpos y sepias, con zonas de aparición.
+- Checkpoints. Se guardan la mejor puntuación de cada nivel y el nivel más alto alcanzado.
+- Posprocesado (bloom, viñeta, corrección de color) e iluminación dinámica.
+- **Funcionalidades nuevas:** un foco con batería que hace falta para ver, y torpedos apuntados con el ratón.
+- Inglés y castellano, se cambia desde los ajustes.
 
-## Puntuación
+### Las mecánicas en acción
 
-Cada torpedo que conserves vale 20 puntos y cada segundo de batería que te quede vale 3 puntos.
+| Foco, luces en corona y batería baja | Los torpedos rompen rocas y enemigos |
+|---|---|
+| ![Luz](Media/light.gif) | ![Torpedos](Media/torpedo.gif) |
+| **Obstáculos que se mueven** | **Power ups** |
+| ![Obstáculos](Media/obstacles.gif) | ![Power ups](Media/powerups.gif) |
 
-## Estructura del proyecto
-
-`Assets/Scripts` (todos los scripts del juego), `Prefabs`, `Scenes`, `PowerUps`, `Audio`, `Particles`, `Material`, `Models`, `Terrain`, `YouAndTheDeepAssets` (arte, música y sonido de terceros), `Docs/Credits.md` (créditos y licencias).
-
-## Enlaces
-
-- itch.io: _pendiente_
-- Vídeo de gameplay (Canva): _pendiente_
+![Enemigos](Media/enemies.jpg)
 
 ## Créditos
 
-Diseño y desarrollo: Pepito. Ayuda con la programación: Claude (Anthropic). Basado en los proyectos del curso RocketBoost3D y SnowSurfer. Las criaturas, el decorado, la música y los efectos de sonido vienen de paquetes de assets de terceros (lista pendiente).
+Diseño y desarrollo: **Juan Martinez (Rosidolff)**.
+
+Basado en el proyecto RocketBoost3D de Sergio Banderas. El modelo del submarino es de Juan Martinez (Rosidolff); las criaturas, el escenario, las texturas, la música y los efectos de sonido son assets gratuitos de terceros. La lista completa con autores y licencias está en [Assets/Docs/Credits.md](Assets/Docs/Credits.md).
