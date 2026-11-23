@@ -52,7 +52,7 @@ public class PlayerVisuals : MonoBehaviour
         flareBlock = new MaterialPropertyBlock();
 
         // Activate the selected submarine model
-        Transform model = visual.GetChild(PlayerPrefs.GetInt("SelectedCharacter", 0));
+        Transform model = visual.GetChild(PlayerPrefs.GetInt(GameKeys.SelectedCharacter, 0));
         model.gameObject.SetActive(true);
         rudder = model.Find("Rudder");
         FindTubeTorpedoes(model);

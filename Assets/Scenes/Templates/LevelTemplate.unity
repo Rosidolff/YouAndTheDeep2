@@ -1004,6 +1004,7 @@ GameObject:
   - component: {fileID: 831809624}
   - component: {fileID: 831809623}
   - component: {fileID: 831809622}
+  - component: {fileID: 2936178416278011580}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -2404,3 +2405,26 @@ SceneRoots:
   - {fileID: 1134675150}
   - {fileID: 2018939447}
   - {fileID: 466745921}
+--- !u!114 &2936178416278011580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 831809621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b2d199b96b516448144ab30fb26aed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseListener
+  ApplyAfter: 2
+  ChannelMask: 1
+  Gain: 1
+  Use2DDistance: 0
+  UseCameraSpace: 1
+  SignalCombinationMode: 0
+  ReactionSettings:
+    m_SecondaryNoise: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    Duration: 1

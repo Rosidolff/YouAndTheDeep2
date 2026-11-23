@@ -28,7 +28,7 @@ public class MenuManager : MonoBehaviour
     /// </summary>
     public void GoToMenu()
     {
-        SceneManager.LoadScene("Menu");
+        SceneManager.LoadScene(GameKeys.MenuScene);
     }
 
     /// <summary>
@@ -36,7 +36,7 @@ public class MenuManager : MonoBehaviour
     /// </summary>
     public void GoToSelectCharacter()
     {
-        SceneManager.LoadScene("SelectCharacter");
+        SceneManager.LoadScene(GameKeys.SelectCharacterScene);
     }
 
     /// <summary>
@@ -44,7 +44,7 @@ public class MenuManager : MonoBehaviour
     /// </summary>
     public void GoToCredits()
     {
-        SceneManager.LoadScene("Credits");
+        SceneManager.LoadScene(GameKeys.CreditsScene);
     }
 
     /// <summary>
@@ -52,7 +52,7 @@ public class MenuManager : MonoBehaviour
     /// </summary>
     public void GoToSelectLevel()
     {
-        SceneManager.LoadScene("SelectLevel");
+        SceneManager.LoadScene(GameKeys.SelectLevelScene);
     }
 
     /// <summary>
@@ -63,7 +63,7 @@ public class MenuManager : MonoBehaviour
     {
         Checkpoint.ClearCheckpoint();
         ScoreManager.ResetTotalScore();
-        SceneManager.LoadScene($"Level{level}");
+        SceneManager.LoadScene(GameKeys.LevelScene(level));
     }
 
     /// <summary>
@@ -72,9 +72,9 @@ public class MenuManager : MonoBehaviour
     /// <param name="characterIndex"></param>
     public void SelectCharacter(int characterIndex)
     {
-        PlayerPrefs.SetInt("SelectedCharacter", characterIndex);
+        PlayerPrefs.SetInt(GameKeys.SelectedCharacter, characterIndex);
         PlayerPrefs.Save();
 
-        SceneManager.LoadScene("Menu");
+        SceneManager.LoadScene(GameKeys.MenuScene);
     }
 }

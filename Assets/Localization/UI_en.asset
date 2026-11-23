@@ -1,0 +1,219 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: b14c2a5c057ce824ea5cb430d015635c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 887013376
+    m_Localized: In the deep, only your own light keeps the dark away...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 937345024
+    m_Localized: Submarine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 937345025
+    m_Localized: Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 937345026
+    m_Localized: Select Level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 941539328
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510848
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510849
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510850
+    m_Localized: Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510851
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510852
+    m_Localized: BACK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510853
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510854
+    m_Localized: SETTINGS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510855
+    m_Localized: Master
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510856
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510857
+    m_Localized: SFX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510858
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510859
+    m_Localized: SELECT LEVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510860
+    m_Localized: REEF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510861
+    m_Localized: CAVES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510862
+    m_Localized: RUINS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510863
+    m_Localized: CHOOSE YOUR SUBMARINE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510864
+    m_Localized: YELLOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510865
+    m_Localized: BLUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510866
+    m_Localized: CREDITS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510867
+    m_Localized: LOW LIGHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510868
+    m_Localized: Level 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510869
+    m_Localized: Level 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510870
+    m_Localized: Level 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510871
+    m_Localized: PAUSED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510872
+    m_Localized: LEVEL COMPLETE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510873
+    m_Localized: TORPEDOES KEPT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510874
+    m_Localized: BATTERY KEPT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510875
+    m_Localized: SCORE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510876
+    m_Localized: NEW BEST!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510877
+    m_Localized: LEVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510878
+    m_Localized: BEST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510879
+    m_Localized: TOTAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510880
+    m_Localized: Use WASD to move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510881
+    m_Localized: Left click to fire a torpedo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510882
+    m_Localized: Right click to turn the light on and off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510883
+    m_Localized: Press F to switch between the spotlight and the ring lights
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510884
+    m_Localized: 'Careful: the light uses battery, and the ring lights use twice as much'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510885
+    m_Localized: Collect light orbs to recharge your battery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510886
+    m_Localized: Repair boxes restore your armor when you take damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510887
+    m_Localized: 'Careful: you can''t attack while you are turning'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510888
+    m_Localized: Use your torpedoes to destroy enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510889
+    m_Localized: Enter the portal to complete the level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510890
+    m_Localized: Your final score depends on how many resources you manage to save
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510891
+    m_Localized: "<size=115%>A game by <b>Juan Martinez (Rosidolff)</b></size>\n\n<color=#8CE6F2><size=80%><b><cspace=6>GAME DESIGN & DEVELOPMENT</cspace></b></size></color>\nJuan Martinez (Rosidolff)\n\n<color=#8CE6F2><size=80%><b><cspace=6>BASED ON THE PROJECT</cspace></b></size></color>\nRocketBoost3D by Sergio Banderas\n\n<color=#8CE6F2><size=80%><b><cspace=6>MUSIC</cspace></b></size></color>\nUnderwater by Cleyton Kauffman  \xB7  Aquaria by cynicmusic  \xB7  Nautilus by poinl  (CC0)\n\n<color=#8CE6F2><size=80%><b><cspace=6>SOUND EFFECTS</cspace></b></size></color>\nrubberduck, yd, BMacZero, Kenney, wobbleboxx, Joth, mikeask, Spring Spring, Spiceman, EZduzziteh, Frenchyboy  (OpenGameArt, CC0)\n\n<color=#8CE6F2><size=80%><b><cspace=6>3D MODELS</cspace></b></size></color>\nJuan Martinez (Rosidolff)  \xB7  Pixit Games, OlegWER, PolyOne, Pandazole, StylRocksMagic  (Unity Asset Store)\n\n<color=#8CE6F2><size=80%><b><cspace=6>TEXTURES</cspace></b></size></color>\nPoly Haven (CC0): Rob Tuytel, Amal Kumar, Dimitrios Savva, Rico Cilliers, Dario Barresi  \xB7  Calinou (OpenGameArt, CC0)\n\n<color=#8CE6F2><size=80%><b><cspace=6>TOOLS</cspace></b></size></color>\nUnity 6  \xB7  DOTween by Demigiant\n\n<color=#FFC740><b>Thanks for playing!</b></color>"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

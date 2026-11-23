@@ -1,0 +1,224 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI
+  m_TableCollectionNameGuidString: b14c2a5c057ce824ea5cb430d015635c
+  m_Entries:
+  - m_Id: 887013376
+    m_Key: MENU_TAGLINE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 937345024
+    m_Key: MENU_SUBMARINE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 937345025
+    m_Key: MENU_PLAY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 937345026
+    m_Key: MENU_SELECT_LEVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 941539328
+    m_Key: MENU_SETTINGS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510848
+    m_Key: MENU_CREDITS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510849
+    m_Key: MENU_QUIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510850
+    m_Key: MENU_MENU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510851
+    m_Key: MENU_BACK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510852
+    m_Key: MENU_BACK_UPPER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510853
+    m_Key: MENU_RESUME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510854
+    m_Key: SETTINGS_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510855
+    m_Key: SETTINGS_MASTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510856
+    m_Key: SETTINGS_MUSIC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510857
+    m_Key: SETTINGS_SFX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510858
+    m_Key: SETTINGS_LANGUAGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510859
+    m_Key: SELECT_LEVEL_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510860
+    m_Key: LEVEL_REEF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510861
+    m_Key: LEVEL_CAVES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510862
+    m_Key: LEVEL_RUINS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510863
+    m_Key: SELECT_SUB_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510864
+    m_Key: SUB_YELLOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510865
+    m_Key: SUB_BLUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510866
+    m_Key: CREDITS_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510867
+    m_Key: HUD_LOW_LIGHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510868
+    m_Key: HUD_LEVEL_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510869
+    m_Key: HUD_LEVEL_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510870
+    m_Key: HUD_LEVEL_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510871
+    m_Key: PAUSE_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510872
+    m_Key: SCORE_LEVEL_COMPLETE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510873
+    m_Key: SCORE_TORPEDOES_KEPT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510874
+    m_Key: SCORE_BATTERY_KEPT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510875
+    m_Key: SCORE_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510876
+    m_Key: SCORE_NEW_BEST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510877
+    m_Key: SCORE_LEVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510878
+    m_Key: SCORE_BEST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510879
+    m_Key: SCORE_TOTAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510880
+    m_Key: TUT_MOVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510881
+    m_Key: TUT_SHOOT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510882
+    m_Key: TUT_LIGHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510883
+    m_Key: TUT_RING_LIGHTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510884
+    m_Key: TUT_LIGHT_COST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510885
+    m_Key: TUT_ORBS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510886
+    m_Key: TUT_REPAIR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510887
+    m_Key: TUT_TURNING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510888
+    m_Key: TUT_TORPEDOES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510889
+    m_Key: TUT_PORTAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510890
+    m_Key: TUT_SCORE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510891
+    m_Key: CREDITS_BODY
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 1616851079363297419
+  references:
+    version: 2
+    RefIds:
+    - rid: 1616851079363297419
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1795461701184

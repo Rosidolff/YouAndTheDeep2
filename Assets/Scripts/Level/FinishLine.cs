@@ -45,11 +45,11 @@ public class FinishLine : MonoBehaviour
 
     void UnlockNextLevel()
     {
-        int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel", 1);
+        int unlockedLevel = PlayerPrefs.GetInt(GameKeys.UnlockedLevel, 1);
 
         if (currentLevel + 1 > unlockedLevel)
         {
-            PlayerPrefs.SetInt("UnlockedLevel", currentLevel + 1); // Unlock the next level
+            PlayerPrefs.SetInt(GameKeys.UnlockedLevel, currentLevel + 1); // Unlock the next level
         }
         PlayerPrefs.Save();
     }
@@ -58,11 +58,11 @@ public class FinishLine : MonoBehaviour
     {
         if (currentLevel >= lastLevel) // If the player has completed the last level, go back to the main menu
         {
-            SceneManager.LoadScene("Credits");
+            SceneManager.LoadScene(GameKeys.CreditsScene);
         }
         else
         {
-            SceneManager.LoadScene($"Level{currentLevel + 1}"); // Load the next level
+            SceneManager.LoadScene(GameKeys.LevelScene(currentLevel + 1)); // Load the next level
         }
     }
 }

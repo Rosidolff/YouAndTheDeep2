@@ -1,5 +1,7 @@
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Localization.Settings;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using TMPro;
 
 /// <summary>
@@ -86,6 +88,18 @@ public class ScoreManager : MonoBehaviour
         return Mathf.FloorToInt(playerBattery.SecondsLeft);
     }
 
+    /// <summary>
+    /// A word of the score window in the language chosen in the settings ("UI" table of the Localization package).
+    /// If the languages are not loaded (or not set up), the English word is used, so the score always shows.
+    /// </summary>
+    private static string Word(string key, string english)
+    {
+        var languages = LocalizationSettings.InitializationOperation;
+        if (!languages.IsDone || languages.Status != AsyncOperationStatus.Succeeded) return english;
+
+        return LocalizationSettings.StringDatabase.GetLocalizedString("UI", key);
+    }
+
     public void ShowLevelScore(int level)
     {
         int score = CalculateScore();
@@ -94,7 +108,7 @@ public class ScoreManager : MonoBehaviour
         hudScoreText.text = previousLevelsScore.ToString("00000");
 
         // Save the best score of this level
-        string key = "HighScore_Level" + level;
+        string key = GameKeys.HighScore(level);
         int highScore = PlayerPrefs.GetInt(key, 0);
         bool isNewBest = score > highScore;
         if (isNewBest)
@@ -108,11 +122,11 @@ public class ScoreManager : MonoBehaviour
         int batterySeconds = BatterySeconds();
 
         scorePanel.SetActive(true);
-        levelText.text = $"LEVEL {level}";
+        levelText.text = $"{Word("SCORE_LEVEL", "LEVEL")} {level}";
         torpedoesText.text = $"{torpedoes} x {pointsPerTorpedo}    <color=#FFC740>{torpedoes * pointsPerTorpedo}</color>";
         batteryText.text = $"{batterySeconds} s x {pointsPerBatterySecond}    <color=#FFC740>{batterySeconds * pointsPerBatterySecond}</color>";
-        bestText.text = $"<color=#8CE6F2>BEST</color>   {highScore:00000}";
-        totalText.text = $"<color=#8CE6F2>TOTAL</color>   {previousLevelsScore:00000}";
+        bestText.text = $"<color=#8CE6F2>{Word("SCORE_BEST", "BEST")}</color>   {highScore:00000}";
+        totalText.text = $"<color=#8CE6F2>{Word("SCORE_TOTAL", "TOTAL")}</color>   {previousLevelsScore:00000}";
         newBestBadge.SetActive(isNewBest);
 
         // The window pops in and the score counts up from zero

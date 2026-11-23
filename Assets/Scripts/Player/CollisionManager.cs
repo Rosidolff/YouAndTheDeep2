@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -17,6 +18,7 @@ public class CollisionManager : MonoBehaviour
 
     [Header("Death Settings")]
     [SerializeField] private float reloadDelay = 2.5f;
+    [SerializeField] private float deathShakeForce = 1.2f; // The camera shakes hard when the submarine explodes
 
     AudioSource audioSource;
     private PlayerHealth playerHealth;
@@ -48,6 +50,7 @@ public class CollisionManager : MonoBehaviour
         if (!isControllable) return;
 
         ManageCollision(explosionAudioClip, explosionParticleSystem);
+        GetComponent<CinemachineImpulseSource>().GenerateImpulseWithForce(deathShakeForce);
         Invoke(nameof(ReloadScene), reloadDelay);
     }
 
@@ -58,10 +61,12 @@ public class CollisionManager : MonoBehaviour
     void ManageCollision(AudioClip audioClip, ParticleSystem particleSystem)
     {
         isControllable = false;
+        // Movement first: when it is disabled it stops the engine sound on this same AudioSource,
+        // which would also cut the explosion if it were already playing
+        GetComponent<PlayerMovement>().enabled = false;
         audioSource.Stop();
         audioSource.PlayOneShot(audioClip);
         particleSystem.Play();
-        GetComponent<PlayerMovement>().enabled = false;
     }
 
     void ReloadScene()

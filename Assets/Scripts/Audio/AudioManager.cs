@@ -18,9 +18,9 @@ public class AudioManager : MonoBehaviour
     void Start()
     {
         // Read the saved values and apply them to the sliders and the mixer
-        masterSlider.value = PlayerPrefs.GetFloat("MasterVolume", 1f);
-        musicSlider.value = PlayerPrefs.GetFloat("MusicVolume", 0.8f);
-        sfxSlider.value = PlayerPrefs.GetFloat("SFXVolume", 1f);
+        masterSlider.value = PlayerPrefs.GetFloat(GameKeys.MasterVolume, 1f);
+        musicSlider.value = PlayerPrefs.GetFloat(GameKeys.MusicVolume, 0.8f);
+        sfxSlider.value = PlayerPrefs.GetFloat(GameKeys.SFXVolume, 1f);
 
         SetMasterVolume(masterSlider.value);
         SetMusicVolume(musicSlider.value);
@@ -29,17 +29,17 @@ public class AudioManager : MonoBehaviour
 
     public void SetMasterVolume(float value)
     {
-        SetVolume("MasterVolume", value);
+        SetVolume(GameKeys.MasterVolume, value);
     }
 
     public void SetMusicVolume(float value)
     {
-        SetVolume("MusicVolume", value);
+        SetVolume(GameKeys.MusicVolume, value);
     }
 
     public void SetSFXVolume(float value)
     {
-        SetVolume("SFXVolume", value);
+        SetVolume(GameKeys.SFXVolume, value);
     }
 
     /// <summary>

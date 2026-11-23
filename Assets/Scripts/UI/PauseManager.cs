@@ -16,6 +16,16 @@ public class PauseManager : MonoBehaviour
     [SerializeField] private GameObject settingsPanel;
 
     bool isPaused;
+    PlayerMovement playerMovement;
+    PlayerLights playerLights;
+    bool movementWasEnabled;
+    bool lightsWereEnabled;
+
+    void Start()
+    {
+        playerMovement = FindAnyObjectByType<PlayerMovement>();
+        playerLights = FindAnyObjectByType<PlayerLights>();
+    }
 
     void OnEnable()
     {
@@ -47,6 +57,7 @@ public class PauseManager : MonoBehaviour
         isPaused = true;
         Time.timeScale = 0f;
         pausePanel.SetActive(true);
+        SetPlayerControl(false);
     }
 
     /// <summary>
@@ -54,10 +65,29 @@ public class PauseManager : MonoBehaviour
     /// </summary>
     public void ResumeGame()
     {
+        if (isPaused) SetPlayerControl(true);
         isPaused = false;
         Time.timeScale = 1f;
         pausePanel.SetActive(false);
         settingsPanel.SetActive(false);
+    }
+
+    /// <summary>
+    /// Stops the submarine from reading the mouse while paused, so clicking a button of the panel
+    /// doesn't fire a torpedo or switch the lights. On resume it only turns back on what was on
+    /// (after dying or crossing the finish line the movement stays off).
+    /// </summary>
+    private void SetPlayerControl(bool on)
+    {
+        if (playerMovement == null || playerLights == null) return;
+
+        if (!on)
+        {
+            movementWasEnabled = playerMovement.enabled;
+            lightsWereEnabled = playerLights.enabled;
+        }
+        playerMovement.enabled = on && movementWasEnabled;
+        playerLights.enabled = on && lightsWereEnabled;
     }
 
     public void OpenSettings()
@@ -78,6 +108,6 @@ public class PauseManager : MonoBehaviour
     public void GoToMenu()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Menu");
+        SceneManager.LoadScene(GameKeys.MenuScene);
     }
 }

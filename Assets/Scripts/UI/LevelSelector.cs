@@ -10,7 +10,7 @@ public class LevelSelector : MonoBehaviour
     void Start()
     {
         // Get the highest unlocked level from PlayerPrefs
-        int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel", 1);
+        int unlockedLevel = PlayerPrefs.GetInt(GameKeys.UnlockedLevel, 1);
 
         // Get the Layout Group gameobject with all the level buttons
         Transform levels = transform.GetChild(0);

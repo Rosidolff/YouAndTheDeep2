@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.Cinemachine;
 using UnityEngine;
 
 /// <summary>
@@ -14,11 +15,17 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private int numberOfBlinks = 5;
     [SerializeField] private float blinkDuration = 0.1f;
 
+    [Header("Hit Feedback")]
+    [SerializeField] private AudioSource hitAudioSource; // Not the engine source: the engine stops its own source when idle and would cut the hit
+    [SerializeField] private AudioClip hitAudioClip;
+    [SerializeField] private float hitShakeForce = 0.5f; // The camera shakes when the submarine is hit
+
     private int currentHealth;
     private bool isInvulnerable;
     private bool levelCompleted;
 
     private CollisionManager collisionManager;
+    private CinemachineImpulseSource impulseSource;
     private Renderer[] modelRenderers;
 
     public int CurrentHealth { get => currentHealth; }
@@ -28,6 +35,7 @@ public class PlayerHealth : MonoBehaviour
     {
         currentHealth = maxHealth;
         collisionManager = GetComponent<CollisionManager>();
+        impulseSource = GetComponent<CinemachineImpulseSource>();
         modelRenderers = transform.Find("Pivot/Visual").GetComponentsInChildren<Renderer>(true);
     }
 
@@ -44,6 +52,8 @@ public class PlayerHealth : MonoBehaviour
         }
         else
         {
+            hitAudioSource.PlayOneShot(hitAudioClip);
+            impulseSource.GenerateImpulseWithForce(hitShakeForce);
             StartCoroutine(Blink());
         }
     }

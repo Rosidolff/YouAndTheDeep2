@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using UnityEngine;
 
 /// <summary>
@@ -9,9 +10,16 @@ public class ProjectileController : MonoBehaviour
     [Header("Bullet Settings")]
     [SerializeField] private float bulletLifeTime = 1f;
     [SerializeField] private ParticleSystem impactParticleSystem;
+    [SerializeField] private float impactShakeForce = 0.15f; // Small camera shake where it hits
 
     private int damage;
+    private CinemachineImpulseSource impulseSource;
     private bool hasHit;
+
+    void Awake()
+    {
+        impulseSource = GetComponent<CinemachineImpulseSource>();
+    }
 
     void OnEnable()
     {
@@ -51,6 +59,7 @@ public class ProjectileController : MonoBehaviour
         impact.transform.position = transform.position;
         impact.Play();
         impact.GetComponent<AudioSource>().Play(); // The impact sound lives on the impact particles
+        impulseSource.GenerateImpulseWithForce(impactShakeForce);
 
         DeactivateBullet();
     }

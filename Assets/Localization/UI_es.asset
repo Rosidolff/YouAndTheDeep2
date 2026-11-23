@@ -1,0 +1,219 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_es
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: b14c2a5c057ce824ea5cb430d015635c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 887013376
+    m_Localized: En las profundidades, solo tu propia luz mantiene a raya la oscuridad...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 937345024
+    m_Localized: Submarino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 937345025
+    m_Localized: Jugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 937345026
+    m_Localized: Elegir nivel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 941539328
+    m_Localized: Ajustes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510848
+    m_Localized: "Cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510849
+    m_Localized: Salir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510850
+    m_Localized: "Men\xFA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510851
+    m_Localized: Volver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510852
+    m_Localized: VOLVER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510853
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510854
+    m_Localized: AJUSTES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510855
+    m_Localized: General
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510856
+    m_Localized: "M\xFAsica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510857
+    m_Localized: Efectos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510858
+    m_Localized: Idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510859
+    m_Localized: ELIGE NIVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510860
+    m_Localized: ARRECIFE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510861
+    m_Localized: CUEVAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510862
+    m_Localized: RUINAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510863
+    m_Localized: ELIGE TU SUBMARINO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510864
+    m_Localized: AMARILLO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510865
+    m_Localized: AZUL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510866
+    m_Localized: "CR\xC9DITOS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510867
+    m_Localized: POCA LUZ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510868
+    m_Localized: Nivel 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510869
+    m_Localized: Nivel 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510870
+    m_Localized: Nivel 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510871
+    m_Localized: PAUSA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510872
+    m_Localized: NIVEL COMPLETADO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510873
+    m_Localized: TORPEDOS GUARDADOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510874
+    m_Localized: "BATER\xCDA GUARDADA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510875
+    m_Localized: "PUNTUACI\xD3N"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510876
+    m_Localized: "\xA1NUEVO R\xC9CORD!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510877
+    m_Localized: NIVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510878
+    m_Localized: "R\xC9CORD"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510879
+    m_Localized: TOTAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510880
+    m_Localized: Usa WASD para desplazarte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510881
+    m_Localized: Clic izquierdo para lanzar un torpedo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510882
+    m_Localized: Clic derecho para encender y apagar la luz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510883
+    m_Localized: Con F cambias entre la luz focal y la omnidireccional
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510884
+    m_Localized: "Pero cuidado: la luz consume bater\xEDa, y la omnidireccional consume el doble"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510885
+    m_Localized: "Recoge esferas de luz para recargar tu bater\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510886
+    m_Localized: "Las cajas de reparaci\xF3n te recuperan armadura cuando sufres da\xF1os"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510887
+    m_Localized: "Ten cuidado: mientras est\xE9s girando no podr\xE1s atacar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510888
+    m_Localized: Usa los torpedos para destruir enemigos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510889
+    m_Localized: Entra en el portal para completar el nivel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510890
+    m_Localized: "Tu puntuaci\xF3n final depender\xE1 de cu\xE1ntos recursos consigas ahorrar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962510891
+    m_Localized: "<size=115%>Un juego de <b>Juan Martinez (Rosidolff)</b></size>\n\n<color=#8CE6F2><size=80%><b><cspace=6>DISE\xD1O Y DESARROLLO</cspace></b></size></color>\nJuan Martinez (Rosidolff)\n\n<color=#8CE6F2><size=80%><b><cspace=6>BASADO EN EL PROYECTO</cspace></b></size></color>\nRocketBoost3D de Sergio Banderas\n\n<color=#8CE6F2><size=80%><b><cspace=6>M\xDASICA</cspace></b></size></color>\nUnderwater by Cleyton Kauffman  \xB7  Aquaria by cynicmusic  \xB7  Nautilus by poinl  (CC0)\n\n<color=#8CE6F2><size=80%><b><cspace=6>EFECTOS DE SONIDO</cspace></b></size></color>\nrubberduck, yd, BMacZero, Kenney, wobbleboxx, Joth, mikeask, Spring Spring, Spiceman, EZduzziteh, Frenchyboy  (OpenGameArt, CC0)\n\n<color=#8CE6F2><size=80%><b><cspace=6>MODELOS 3D</cspace></b></size></color>\nJuan Martinez (Rosidolff)  \xB7  Pixit Games, OlegWER, PolyOne, Pandazole, StylRocksMagic  (Unity Asset Store)\n\n<color=#8CE6F2><size=80%><b><cspace=6>TEXTURAS</cspace></b></size></color>\nPoly Haven (CC0): Rob Tuytel, Amal Kumar, Dimitrios Savva, Rico Cilliers, Dario Barresi  \xB7  Calinou (OpenGameArt, CC0)\n\n<color=#8CE6F2><size=80%><b><cspace=6>HERRAMIENTAS</cspace></b></size></color>\nUnity 6  \xB7  DOTween by Demigiant\n\n<color=#FFC740><b>\xA1Gracias por jugar!</b></color>"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
