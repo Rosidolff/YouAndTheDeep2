@@ -66,7 +66,13 @@ public class Checkpoint : MonoBehaviour
         if ((Vector2)spawnPoint.position != savedPosition) return;
 
         Transform player = FindAnyObjectByType<PlayerMovement>().transform;
-        player.position = new Vector3(savedPosition.x, savedPosition.y, 0f);
+        Vector3 position = new Vector3(savedPosition.x, savedPosition.y, 0f);
+        player.position = position;
+
+        // Move the Rigidbody too, or the physics step can put the submarine back at the level start
+        Rigidbody playerRigidbody = player.GetComponent<Rigidbody>();
+        if (playerRigidbody != null) playerRigidbody.position = position;
+        Debug.Log("Respawn at checkpoint " + position);
     }
 
     /// <summary>
