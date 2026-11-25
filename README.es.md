@@ -23,7 +23,7 @@ Llega a la grieta de luz del final de cada nivel sin quedarte sin batería.
 - **Ahorra recursos.** Cada torpedo que guardes vale 20 puntos y cada segundo de batería que te quede vale 3.
 - **Morir se paga.** Vuelves al último checkpoint solo con la batería y los torpedos de base. Todo lo que habías reunido se queda en el fondo.
 
-![Gameplay](Media/gameplay.gif)
+![Gameplay](Media/movimiento.gif)
 
 ## Controles
 
@@ -60,11 +60,13 @@ Llega a la grieta de luz del final de cada nivel sin quedarte sin batería.
 
 ### Las mecánicas en acción
 
-| Foco, luces en corona y batería baja | Los torpedos rompen rocas y enemigos |
+| Foco (clic derecho) | Luces en corona (F, doble de batería) |
 |---|---|
-| ![Luz](Media/light.gif) | ![Torpedos](Media/torpedo.gif) |
-| **Obstáculos que se mueven** | **Power ups** |
-| ![Obstáculos](Media/obstacles.gif) | ![Power ups](Media/powerups.gif) |
+| ![Foco](Media/luz_frontal.gif) | ![Luces en corona](Media/luz_anillo.gif) |
+| **Torpedos apuntados con el ratón** | **Power ups: baterías y torpedos** |
+| ![Torpedos](Media/torpedo.gif) | ![Power ups](Media/recargas.gif) |
+| **El arrecife** | **Las ruinas** |
+| ![Arrecife](Media/dron_arrecife.gif) | ![Ruinas](Media/dron_ruinas.gif) |
 
 ![Enemigos](Media/enemies.jpg)
 

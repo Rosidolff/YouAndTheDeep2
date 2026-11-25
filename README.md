@@ -6,7 +6,7 @@ A 2.5D underwater game made in Unity 6 (6000.6.3f1, URP) by **Juan Martinez (Ros
 
 *In the deep, only your own light keeps the dark away...*
 
-**Play it on itch.io:** [rosidolff.itch.io/you-and-the-deep](https://rosidolff.itch.io/you-and-the-deep) · **Gameplay video:** _link pending_
+**Play it on itch.io:** [rosidolff.itch.io/you-and-the-deep](https://rosidolff.itch.io/you-and-the-deep)
 
 [Español más abajo](#español)
 
@@ -25,7 +25,7 @@ Reach the crack of light at the end of each level without running out of battery
 - **Save resources.** Each torpedo kept is worth 20 points and each second of battery left is worth 3 points.
 - **Dying costs you.** You go back to the last checkpoint with only your base battery and base torpedoes. Everything you had gathered stays at the bottom.
 
-![Gameplay](Media/gameplay.gif)
+![Gameplay](Media/movimiento.gif)
 
 ## Controls
 
@@ -62,11 +62,13 @@ Reach the crack of light at the end of each level without running out of battery
 
 ### The mechanics in action
 
-| Head light, ring lights and low battery | Torpedoes break rocks and enemies |
+| Head light (right click) | Ring lights (F, twice the battery) |
 |---|---|
-| ![Light](Media/light.gif) | ![Torpedoes](Media/torpedo.gif) |
-| **Moving obstacles** | **Power-ups** |
-| ![Obstacles](Media/obstacles.gif) | ![Power-ups](Media/powerups.gif) |
+| ![Head light](Media/luz_frontal.gif) | ![Ring lights](Media/luz_anillo.gif) |
+| **Torpedoes aimed with the mouse** | **Power-ups: batteries and torpedoes** |
+| ![Torpedoes](Media/torpedo.gif) | ![Power-ups](Media/recargas.gif) |
+| **The reef** | **The ruins** |
+| ![Reef](Media/dron_arrecife.gif) | ![Ruins](Media/dron_ruinas.gif) |
 
 ![Enemies](Media/enemies.jpg)
 
