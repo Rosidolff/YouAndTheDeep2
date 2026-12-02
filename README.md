@@ -1,14 +1,29 @@
+<div align="center">
+
 # You and the Deep
 
 ![You and the Deep](Media/title.jpg)
 
-A 2.5D underwater game made in Unity 6 (6000.6.3f1, URP) by **Juan Martinez (Rosidolff)**.
-
 *In the deep, only your own light keeps the dark away...*
 
-**Play it on itch.io:** [rosidolff.itch.io/you-and-the-deep](https://rosidolff.itch.io/you-and-the-deep)
+A 2.5D underwater game made in Unity 6 by **Juan Martinez (Rosidolff)**.
 
-[Español más abajo](#español)
+**[Play it on itch.io](https://rosidolff.itch.io/you-and-the-deep)** · English · [Español](README.es.md)
+
+</div>
+
+---
+
+## Table of contents
+
+- [Story](#story)
+- [How to play](#how-to-play)
+- [Controls](#controls)
+- [Levels](#levels)
+- [Features](#features)
+- [The mechanics in action](#the-mechanics-in-action)
+- [Technical details](#technical-details)
+- [Credits](#credits)
 
 ## Story
 
@@ -39,8 +54,8 @@ Reach the crack of light at the end of each level without running out of battery
 
 ## Levels
 
-| | Level | |
-|---|---|---|
+| # | Level | Description |
+|:-:|---|---|
 | 1 | **Tutorial** | Learn to move, light the way and shoot. |
 | 2 | **Ruins** | A sunken temple full of rocks to break. |
 | 3 | **The Caves** | Dark tunnels and old bones. The hardest one. |
@@ -49,21 +64,27 @@ Reach the crack of light at the end of each level without running out of battery
 
 ## Features
 
-- Main menu, level select (levels unlock as you play), submarine colour select, settings and credits.
-- Pause menu with a volume board (Master, Music, SFX) that is saved between games.
+**New mechanics**
+- A battery-powered head light that you need in order to see.
+- Torpedoes aimed with the mouse that break rocks and defeat enemies.
+
+**Gameplay**
 - Moving obstacles: a rising red rock, stretching mushrooms and inflating sea urchins.
 - Breakable rocks that block the way.
 - Power-ups: health, torpedoes and batteries (the fuel of the game).
 - Enemies: crabs, seahorses, puffers, shrimps, octopuses and cuttlefish, with spawn zones.
 - Checkpoints. The best score of each level and the highest level reached are saved.
+
+**Menus and presentation**
+- Main menu, level select (levels unlock as you play), submarine colour select, settings and credits.
+- Pause menu with a volume board (Master, Music, SFX) that is saved between games.
 - Post-processing (bloom, vignette, colour grading) and dynamic lighting.
-- **New features:** a battery-powered head light that you need in order to see, and torpedoes aimed with the mouse.
 - English and Spanish, switchable from the settings.
 
-### The mechanics in action
+## The mechanics in action
 
 | Head light (right click) | Ring lights (F, twice the battery) |
-|---|---|
+|:-:|:-:|
 | ![Head light](Media/luz_frontal.gif) | ![Ring lights](Media/luz_anillo.gif) |
 | **Torpedoes aimed with the mouse** | **Power-ups: batteries and torpedoes** |
 | ![Torpedoes](Media/torpedo.gif) | ![Power-ups](Media/recargas.gif) |
@@ -72,51 +93,26 @@ Reach the crack of light at the end of each level without running out of battery
 
 ![Enemies](Media/enemies.jpg)
 
+## Technical details
+
+| | |
+|---|---|
+| Engine | Unity 6 (6000.6.3f1) |
+| Render pipeline | Universal Render Pipeline (URP) |
+| Platforms | Windows and WebGL (browser) |
+| Languages | English, Spanish |
+
 ## Credits
 
-Game design & development: **Juan Martinez (Rosidolff)**.
-
-Based on the project RocketBoost3D by Sergio Banderas. The submarine model is by Juan Martinez (Rosidolff); sea creatures, scenery, textures, music and sound effects come from free third-party assets; the full list with authors and licenses is in [Assets/Docs/Credits.md](Assets/Docs/Credits.md).
-
----
-
-## Español
-
-*En lo más profundo, solo tu propia luz te guarda de la oscuridad...*
-
-Juego 2.5D submarino hecho en Unity 6 (6000.6.3f1, URP) por **Juan Martinez (Rosidolff)**.
-
-### Historia
-
-Deep, un pequeño submarino de exploración, pierde el contacto con la superficie en mitad de una inmersión. La radio calla y arriba queda demasiado lejos: solo quedáis tú y el abismo. Allí abajo no llega el sol. Solo ves lo que alumbra tu foco, y el foco se come la batería.
-
-En el fondo, una luz extraña se filtra por grietas en la roca. Cada grieta te lleva más hondo, más cerca del lugar de donde sale esa luz. Cada batería que encuentras es más tiempo de luz y cada torpedo es una roca menos entre tú y la siguiente grieta. Lo que conserves al final es tu puntuación.
-
-### Cómo se juega
-
-Llega a la grieta de luz del final de cada nivel sin quedarte sin batería.
-
-- **La luz es tu combustible.** El foco gasta batería. Sin ella casi no ves nada, solo los orbes brillantes que te dan baterías nuevas.
-- **Los torpedos abren camino.** Rompen rocas y acaban con los enemigos.
-- **Ahorra recursos.** Cada torpedo que guardes vale 20 puntos y cada segundo de batería que te quede vale 3.
-- **Morir se paga.** Vuelves al último checkpoint solo con la batería y los torpedos de base. Todo lo que habías reunido se queda en el fondo.
-
-### Controles
-
-| Acción | Tecla |
+| Role | Credit |
 |---|---|
-| Moverse | WASD / flechas |
-| Disparar un torpedo hacia el ratón | Clic izquierdo |
-| Encender / apagar el foco | Clic derecho |
-| Luces en corona alrededor del casco (doble de batería) | F |
-| Pausa | Esc |
+| Game design & development | **Juan Martinez (Rosidolff)** |
+| Submarine model | Juan Martinez (Rosidolff) |
+| Based on | The project *RocketBoost3D* by Sergio Banderas |
+| Music | *Underwater* by Cleyton Kauffman, *Aquaria* by cynicmusic, *Nautilus* by poinl (CC0) |
+| Sound effects | OpenGameArt (CC0) |
+| Sea creatures and scenery | Free packs from the Unity Asset Store |
+| Textures | Poly Haven and OpenGameArt (CC0) |
+| Tools | Unity 6, DOTween by Demigiant |
 
-### Niveles
-
-1. **Tutorial**: aprende a moverte, alumbrar y disparar.
-2. **Ruins**: un templo hundido lleno de rocas que romper.
-3. **The Caves**: túneles oscuros y huesos antiguos. El más difícil.
-
-### Créditos
-
-Diseño y desarrollo: **Juan Martinez (Rosidolff)**. Basado en el proyecto RocketBoost3D de Sergio Banderas. El modelo del submarino es de Juan Martinez (Rosidolff); las criaturas, el escenario, las texturas, la música y los efectos de sonido son assets gratuitos de terceros; la lista completa con autores y licencias está en [Assets/Docs/Credits.md](Assets/Docs/Credits.md).
+The full list with every author and license is in [Assets/Docs/Credits.md](Assets/Docs/Credits.md).
